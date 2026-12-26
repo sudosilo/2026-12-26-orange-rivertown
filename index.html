@@ -34,9 +34,9 @@ button,input,select{font:inherit;color:inherit}
 #card p{font-size:17px}#card div{font-size:14px;color:var(--soft);margin:2px 0 0}#card nav{display:flex;gap:8px;margin-top:9px}
 .pri{background:var(--org);color:#fff;border:1px solid var(--org);border-radius:9px;min-height:46px;padding:0 16px;flex:1}.pri.close{min-height:46px}.pri:disabled{background:#e9ddc6;border-color:#dccfb4;color:#7a6a58}#report .close,#policy .close{position:sticky;bottom:0}.sec{background:var(--paper);border:1px solid var(--line);border-radius:9px;min-height:46px;padding:0 16px}
 #dock{flex:none;background:var(--card);border-top:1px solid var(--line)}
-#tools,#tabs{display:flex;gap:4px;overflow-x:auto;padding:7px 10px;scrollbar-width:none}#tools::-webkit-scrollbar,#tabs::-webkit-scrollbar{display:none}
-#tools{border-bottom:1px solid var(--line);background:var(--paper)}#tools button{flex:none;min-height:50px;padding:4px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:14.5px;white-space:nowrap}#tools small{display:block;font-size:12px;color:var(--soft)}#tools button:disabled{opacity:.62}
-#tabs button{flex:1 0 auto;min-height:44px;padding:0 5px;border:1px solid transparent;border-radius:9px;background:none;font-size:14.5px}
+#tools,#tabs{display:flex;gap:2px;overflow-x:auto;padding:7px 6px;scrollbar-width:none}#tools::-webkit-scrollbar,#tabs::-webkit-scrollbar{display:none}
+#tools{gap:6px;border-bottom:1px solid var(--line);background:var(--paper)}#tools button{flex:none;min-height:50px;padding:4px 13px;border-radius:9px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:14.5px;white-space:nowrap}#tools small{display:block;font-size:12px;color:var(--soft)}#tools button:disabled{opacity:.62}
+#tabs button{flex:1 0 auto;min-height:44px;padding:0 4px;border:1px solid transparent;border-radius:9px;background:none;font-size:14px}
 [aria-pressed=true]{background:var(--orgl)!important;border-color:var(--org)!important;color:#7d3507}
 #speed{display:flex;gap:6px;padding:0 10px 8px}#speed button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:14px}
 .sheet{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:rgba(251,247,236,.45);z-index:5;overflow:auto}
@@ -50,6 +50,19 @@ canvas.g{width:100%;height:90px;background:var(--paper);border-radius:8px}
 body[data-mode=menu] :is(#top,#meters,#dock,#goalbox,#side),body[data-mode=site] :is(#meters,#dock,#goalbox,#side select,#top .r){display:none}
 @media(min-width:900px){#speed,#tabs{max-width:760px;margin:auto}#tools{justify-content:center}#top{padding:8px 20px}}
 @media(max-height:560px){#blank{height:44px}#meters{display:none}}
+body{transition:background .8s}
+body[data-era="1"]{--paper:#f3f4ea;--card:#fcfdf5;--ink:#32403c;--soft:#61746c;--line:#c5d3c3;--org:#cf6420}
+body[data-era="2"]{--paper:#fdf4e4;--card:#fffdf9;--ink:#3c3a36;--soft:#6f6a62;--line:#e6d3b4;--org:#e0651a}
+body[data-era="3"]{--paper:#f1f5f7;--card:#ffffff;--ink:#26323a;--soft:#5d6d77;--line:#d3dee4;--org:#d96316}
+body[data-era="4"]{--paper:#f5f3fc;--card:#fefeff;--ink:#2c2a44;--soft:#66638a;--line:#d6d2ee;--org:#e0560f}
+body[data-era="1"] h1{letter-spacing:.06em;font-family:"Century Gothic","Josefin Sans",Futura,"Avenir Next",sans-serif}
+body[data-era="2"] h1,body[data-era="3"] h1,body[data-era="4"] h1{font-family:inherit;letter-spacing:-.01em}
+body[data-era="1"] :is(button,select,#goalbox,#card,.sheet>section,#tip,#toast){border-radius:3px}
+body[data-era="3"] :is(#side button,#side select,#speed button,#tools button){border-radius:14px}
+body[data-era="4"] :is(#side button,#side select,#speed button,#tools button,.pri,.sec){border-radius:23px}
+body[data-era="4"] :is(#goalbox,#card,.sheet>section){border-radius:20px}
+body[data-era="4"] :is(.meter i,.goal i){background:linear-gradient(90deg,#e0560f,#d13fa0,#1fb5c4)}
+body[data-era="4"] .goal.ok i{background:#2fb58a}
 </style>
 </head>
 <body data-mode="menu">
@@ -58,7 +71,7 @@ body[data-mode=menu] :is(#top,#meters,#dock,#goalbox,#side),body[data-mode=site]
 <div id="meters"><div class="meter" id="mpow"><span>Power</span><b><i></i></b><small></small></div><div class="meter" id="mwat"><span>Water</span><b><i></i></b><small></small></div><div class="meter" id="mexp"><span>Exports</span><b><i></i></b><small></small></div></div>
 <main id="stage"><canvas id="map"></canvas>
 <div id="goalbox"><div id="goals"></div><div id="adv"></div><button id="gt">Hide goals</button></div>
-<div id="side"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><select id="view" aria-label="Map view"><option value="none">Map</option><option value="traffic">Traffic</option><option value="value">Land value</option><option value="smoke">Smoke</option></select></div>
+<div id="side"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><select id="view" aria-label="Map view"><option value="none">Map</option><option value="traffic">Traffic</option><option value="value">Land value</option><option value="smoke">Smoke</option><option value="transit">Transit</option></select></div>
 <div id="low"><div id="toast" role="status" hidden></div><div id="tip" hidden></div><div id="card" hidden><p id="ct"></p><div id="cb"></div><nav><button class="pri" id="cgo"></button><button class="sec" id="cx">Close</button></nav></div></div>
 <div class="sheet" id="menu" hidden><section><h1>Rivertown</h1><p>Found a town beside the highway in 1900. Give it power, water and a way to ship its goods.</p>
 <div><label for="nm">Town name</label><input type="text" id="nm" maxlength="22" autocomplete="off"></div>
@@ -91,8 +104,11 @@ function fbm(x, y, s) { return vnoise(x, y, s) * 0.55 + vnoise(x * 2.1, y * 2.1,
 const STREET = 1, AVENUE = 2, HIGHWAY = 3;
 const HW_NAMES = ['', 'Dirt road', 'Paved highway', 'Four lane highway', 'Freeway'];
 const HW_COST = [0, 30, 90, 260, 620], HW_EXPORT = [0, 45, 130, 270, 480], HW_FLOW = [0, 350, 900, 2600, 5200];
-const STAGES = ['Settlement', 'Village', 'Town', 'City', 'Metropolis'];
-const START_YEAR = 1900, END_YEAR = 1970, WIN_POP = 12000;
+const STAGES = ['Settlement', 'Village', 'Town', 'City', 'Metropolis', 'World city', 'City of tomorrow'];
+const START_YEAR = 1900, END_YEAR = 2080, POP_GOAL = [150, 600, 2500, 7000, 12000, 20000, 30000], LAST = 6;
+const ERAS = [1900, 1930, 1960, 1990, 2020], ERA_NAMES = ['Brick age', 'Deco age', 'Space age', 'Glass age', 'Neon age'];
+const eraAt = y => y >= 2020 ? 4 : y >= 1990 ? 3 : y >= 1960 ? 2 : y >= 1930 ? 1 : 0;
+const eraOf = b => eraAt(START_YEAR + b.m / 12);
 const HILL = 0.70;
 
 // Things the player places
@@ -104,17 +120,20 @@ const PLANS = {
   pump:  { name: 'Water works', w: 2, h: 2, cost: 3200, up: 22, stage: 0, shore: true, jobs: 4, serve: 3000, tip: 'Clean water for 3,000 people. Needs a shoreline.' },
   depot: { name: 'Rail depot', w: 3, h: 2, cost: 9000, up: 55, stage: 1, jobs: 24, exp: 420, tip: 'Ships 420 tons a month. Track is laid to the nearest line or map edge.' },
   port:  { name: 'Freight port', w: 3, h: 3, cost: 21000, up: 95, stage: 2, shore: true, jobs: 50, exp: 850, tip: 'Ships 850 tons a month. Needs a shoreline and open water to the map edge.' },
+  solar: { name: 'Solar field', w: 3, h: 2, cost: 26000, up: 30, mw: 45, stage: 5, year: 1975, jobs: 4, tip: 'Makes 45 MW from sunlight. No fuel and no smoke.' },
+  airport: { name: 'Airport', w: 9, h: 4, cost: 60000, up: 240, stage: 4, year: 1928, pol: 0.3, jobs: 140, exp: 900, tip: 'Flies out 900 tons a month and brings paying visitors. Needs a long flat site.' },
+  metro: { name: 'Metro station', w: 1, h: 1, cost: 11000, up: 45, stage: 4, year: 1935, jobs: 6, tip: 'Takes cars off nearby streets. Stations link up by tunnel once there are two.' },
   park:  { name: 'Park', w: 2, h: 2, cost: 450, up: 4, stage: 0, tip: 'Raises land value around it.' },
   school:{ name: 'School', w: 2, h: 2, cost: 2400, up: 24, stage: 1, jobs: 14, serve: 1800, tip: 'Serves 1,800 people.' },
   hosp:  { name: 'Hospital', w: 3, h: 2, cost: 7000, up: 60, stage: 2, jobs: 40, serve: 5000, tip: 'Serves 5,000 people.' },
 };
 const SPEC = {
-  R: [null, { w: 1, d: 2, cap: 5 }, { w: 1, d: 2, cap: 12 }, { w: 2, d: 2, cap: 60 }, { w: 2, d: 2, cap: 140 }, { w: 2, d: 2, cap: 300 }, { w: 3, d: 2, cap: 720 }],
-  C: [null, { w: 1, d: 1, cap: 5 }, { w: 1, d: 2, cap: 14 }, { w: 2, d: 2, cap: 45 }, { w: 2, d: 2, cap: 110 }, { w: 2, d: 2, cap: 240 }, { w: 3, d: 2, cap: 560 }],
+  R: [null, { w: 1, d: 2, cap: 5 }, { w: 1, d: 2, cap: 12 }, { w: 2, d: 2, cap: 60 }, { w: 2, d: 2, cap: 140 }, { w: 2, d: 2, cap: 300 }, { w: 3, d: 2, cap: 720 }, { w: 3, d: 3, cap: 1500 }],
+  C: [null, { w: 1, d: 1, cap: 5 }, { w: 1, d: 2, cap: 14 }, { w: 2, d: 2, cap: 45 }, { w: 2, d: 2, cap: 110 }, { w: 2, d: 2, cap: 240 }, { w: 3, d: 2, cap: 560 }, { w: 3, d: 3, cap: 1200 }],
   I: [null, { w: 2, d: 2, cap: 14 }, { w: 3, d: 2, cap: 45 }, { w: 3, d: 3, cap: 110 }],
   F: [null, { w: 4, d: 3, cap: 4 }],
 };
-const VAL_NEED = [0, 0, 0.30, 0.42, 0.55, 0.66, 0.70];
+const VAL_NEED = [0, 0, 0.30, 0.42, 0.55, 0.62, 0.66, 0.70];
 const OUT_PER_JOB = 0.72;
 
 class City {
@@ -123,7 +142,7 @@ class City {
     this.rnd = rngFrom(this.seed * 7919 + 17);
     this.elev = new Float32Array(NN); this.tree = new Uint8Array(NN); this.coal = new Uint8Array(NN);
     this.road = new Uint8Array(NN); this.rail = new Uint8Array(NN); this.zone = new Uint8Array(NN); this.bld = new Int32Array(NN);
-    this.B = new Map(); this.nextId = 1;
+    this.tram = new Uint8Array(NN); this.lines = []; this.joy = 0; this.looks = []; this.partyAt = 0; this.B = new Map(); this.nextId = 1;
     this.val = new Float32Array(NN); this.pol = new Float32Array(NN); this.flow = new Float32Array(NN);
     this.tier = 1; this.tax = 8; this.pull = 'center'; this.density = 1;
     this.money = 14000; this.month = 0; this.stage = 0; this.founded = false; this.over = null; this.debt = 0; this.won = false;
@@ -133,6 +152,7 @@ class City {
   }
   touch(x, y, w = 1, h = 1) { this.dirty.push([x, y, w, h]); }
   say(t) { this.log.push({ m: this.month, t }); if (this.log.length > 40) this.log.shift(); }
+  era() { return eraAt(this.year()); }
   year() { return START_YEAR + Math.floor(this.month / 12); }
 
   // ---------- terrain ----------
@@ -292,10 +312,12 @@ class City {
     for (let j = -1; j <= b.h; j++) for (let i = -1; i <= b.w; i++) { if ((i < 0 || i === b.w) && (j < 0 || j === b.h)) continue; if (i >= 0 && i < b.w && j >= 0 && j < b.h) continue; const x = b.x + i, y = b.y + j; if (!inB(x, y)) continue; const k = I(x, y); if (this.road[k]) { const c = d ? d[k] : 0; if (c < bd) { bd = c; best = k; } } }
     return best;
   }
-  cap(k) { return this.road[k] === STREET ? 420 : this.road[k] === AVENUE ? 1500 : HW_FLOW[this.tier]; }
+  cap(k) { return (this.tram[k] & 2 ? 2.4 : this.tram[k] & 1 ? 1.6 : 1) * this.cap0(k); }
+  cap0(k) { return this.road[k] === STREET ? 420 : this.road[k] === AVENUE ? 1500 : HW_FLOW[this.tier]; }
   traffic() {
     const f = this.flow; f.fill(0); const a = new Float32Array(NN), b2 = new Float32Array(NN);
-    for (const b of this.B.values()) { const k = this.door(b); if (k < 0) continue; a[k] += (b.pop || 0) * 0.16 + this.jobsOf(b) * 0.12; if ('IF'.includes(b.t) || b.t === 'mine' || b.t === 'mill') b2[k] += this.jobsOf(b) * 0.35; else b2[k] += (b.pop || 0) * 0.04; }
+    const met = this.count('metro') > 1 ? this.spread(k => this.bld[k] && this.B.get(this.bld[k]).t === 'metro') : null;
+    for (const b of this.B.values()) { const k = this.door(b); if (k < 0) continue; a[k] += ((b.pop || 0) * 0.16 + this.jobsOf(b) * 0.12) * (met && met[I(b.x, b.y)] < 9 ? 0.45 : 1); if ('IF'.includes(b.t) || b.t === 'mine' || b.t === 'mill') b2[k] += this.jobsOf(b) * 0.35; else b2[k] += (b.pop || 0) * 0.04; }
     for (const [t, w] of [[this.toHall, a], [this.toOut, b2]]) for (let i = t.order.length - 1; i >= 0; i--) { const k = t.order[i]; f[k] += w[k]; if (t.p[k] >= 0) w[t.p[k]] += w[k]; }
     let tot = 0, jam = 0; for (const k of this.conn) { const r = f[k] / this.cap(k); tot += f[k]; if (r > 1) jam += f[k] * Math.min(1, r - 1); }
     this.st.jam = tot ? jam / tot : 0;
@@ -321,6 +343,7 @@ class City {
       v -= p[k] * 0.45; this.val[k] = clamp(v, 0, 1);
     }
   }
+  valNeed(l) { return Math.max(0.2, VAL_NEED[l] - this.era() * 0.055); }
   pullAt(k) { const d = this.pull === 'highway' ? this.dH[k] : this.pull === 'water' ? this.dW[k] : this.pull === 'rail' ? this.dR[k] : 99; return d < 98 ? 0.9 * Math.exp(-d / 5) : 0; }
 
   // ---------- automatic growth ----------
@@ -358,7 +381,7 @@ class City {
     for (let oy = 0; oy < Math.max(1, H - b.h + 1); oy++) for (let ox = 0; ox < Math.max(1, W - b.w + 1); ox++) opts.push([b.x - ox, b.y - oy]);
     for (const [X, Y] of opts.sort(() => this.rnd() - 0.5)) {
       if (X < 1 || Y < 1 || X + W > N - 1 || Y + H > N - 1) continue; let ok = true, touchRoad = false; const eat = new Set();
-      for (let y = Y; y < Y + H && ok; y++) for (let x = X; x < X + W; x++) { const k = I(x, y); if (!this.isLand(k) || this.road[k] || this.rail[k] || this.zone[k] === 4) { ok = false; break; } const o = this.bld[k]; if (o && o !== b.id) { const q = this.B.get(o); if (q.t !== 'F' && (q.t !== b.t || q.l > b.l)) { ok = false; break; } eat.add(o); } }
+      for (let y = Y; y < Y + H && ok; y++) for (let x = X; x < X + W; x++) { const k = I(x, y); if (!this.isLand(k) || this.road[k] || this.rail[k] || this.zone[k] === 4) { ok = false; break; } const o = this.bld[k]; if (o && o !== b.id) { const q = this.B.get(o); if (q.t !== 'F' && (!this.isAuto(q) || q.l > b.l || (q.t !== b.t && q.l > this.era()))) { ok = false; break; } eat.add(o); } }
       if (!ok) continue;
       const fx = b.f === 1 ? X + W : b.f === 3 ? X - 1 : X, fy = b.f === 0 ? Y - 1 : b.f === 2 ? Y + H : Y;
       for (let i = 0; i < (vert ? W : H); i++) if (this.road[I(vert ? fx + i : fx, vert ? fy : fy + i)]) touchRoad = true;
@@ -405,28 +428,31 @@ class City {
     s.burn = Math.round(plants * 60 * clamp(s.need / Math.max(1, mw), 0.15, 1) * 0.75); s.coal = coal; s.coalBuy = Math.max(0, s.burn - coal);
     s.hwExp = Math.round(HW_EXPORT[this.tier] * (this.links || 0) / 2); s.cap = s.hwExp + exp;
     const staff = jobs ? clamp(work / jobs, 0, 1) : 0; s.staff = staff;
-    s.goods = Math.round(jI * OUT_PER_JOB * staff * (0.35 + 0.65 * s.power)); s.food = Math.round(this.count('F') * 6); s.lumber = lum; s.coalOut = Math.max(0, coal - s.burn);
+    s.goods = Math.round(jI * OUT_PER_JOB * (1 + this.era() * 0.12) * staff * (0.35 + 0.65 * s.power)); s.food = Math.round(this.count('F') * 6); s.lumber = lum; s.coalOut = Math.max(0, coal - s.burn);
     s.made = s.goods + s.food + s.lumber + s.coalOut; s.ship = Math.min(s.cap, s.made); s.wait = s.made - s.ship;
     this.pop = Math.round(pop); this.jobs = jobs; s.jC = jC; s.jI = jI; s.work = work; s.unemp = work > 0 ? clamp(1 - jobs / work, 0, 1) : 0;
     let pe = 0; for (const b of this.B.values()) if (b.t === 'R') pe += this.pol[I(b.x, b.y)] * b.pop; s.smog = pop ? pe / pop : 0;
     const t = this.tax / 8;
-    s.taxIn = pop * 0.23 * t + jC * 0.36 * t + jI * 0.24 * t; s.tradeIn = s.ship * 1.35; s.fuel = s.coalBuy * 3.2; s.roads = (this.stTiles || 0) * 0.35 + (this.hwTiles || 0) * 0.35 * this.tier; s.up = up + 45 + this.pop * 0.1 + Math.pow(this.pop / 100, 1.6) * 1.1; s.up *= 1 + this.lap * 0.12;
-    s.net = s.taxIn + s.tradeIn - s.fuel - s.roads - s.up;
-    const h = 62 - (this.tax - 8) * 3.2 - (1 - s.power) * 34 - (1 - s.wat) * 26 - Math.min(18, s.smog * 40) - Math.min(20, (s.jam || 0) * 40) - s.unemp * 38 + s.park * 12 + (s.sch - 0.6) * 16 + (s.hos - 0.6) * 12; s.happy = clamp(h, 0, 100);
+    s.taxIn = pop * 0.23 * t + jC * 0.36 * t + jI * 0.24 * t; s.tradeIn = s.ship * 1.35; s.fuel = s.coalBuy * 3.2; s.roads = this.lines.reduce((q, l) => q + l.p.length * (l.k === 'tram' ? 0.8 : 3), 0) + (this.stTiles || 0) * 0.35 + (this.hwTiles || 0) * 0.35 * this.tier; s.up = up + 45 + this.pop * 0.1 + Math.pow(this.pop / 100, 1.6) * 1.1; s.up *= (1 + this.lap * 0.12) * (1 + this.era() * 0.08);
+    s.visit = this.count('airport') * Math.min(900, this.pop * 0.03) + (this.joy > 1 ? this.pop * 0.02 : 0); s.net = s.taxIn + s.tradeIn + s.visit - s.fuel - s.roads - s.up;
+    const h = 62 - (this.tax - 8) * 3.2 - (1 - s.power) * 34 - (1 - s.wat) * 26 - Math.min(18, s.smog * 40) - Math.min(20, (s.jam || 0) * 40) - s.unemp * 38 + s.park * 12 + (s.sch - 0.6) * 16 + (s.hos - 0.6) * 12 + this.joy; s.happy = clamp(h, 0, 100);
     // demand
     const spareJobs = jobs - work;
     s.dR = clamp((spareJobs + 22 + this.stage * 14) / Math.max(20, pop * 0.07), -1, 1) * clamp((s.happy - 30) / 28, 0, 1);
-    s.dC = clamp((pop * (0.14 + this.tier * 0.008) - jC) / Math.max(8, pop * 0.02), -1, 1);
+    s.dC = clamp((pop * (0.14 + this.tier * 0.008 + this.era() * 0.024) - jC) / Math.max(8, pop * 0.02), -1, 1);
     s.dI = clamp((s.cap * 1.05 - s.made) / Math.max(12, s.cap * 0.14), -1, 1) * (spareJobs > Math.max(60, work * 0.16) ? 0 : 1);
   }
-  lapPop() { return 12000 + this.lap * 3000; }
+  lapPop() { return POP_GOAL[LAST] + this.lap * 3000; }
+  rides() { return this.count('metro') + this.lines.length; }
   goals() {
     const s = this.st, g = [], add = (t, v, n, f) => g.push({ t, v, n, ok: v >= n, f });
-    const next = [150, 600, 2500, 7000, this.marathon ? this.lapPop() : WIN_POP][this.stage]; add('Residents', this.pop, next);
+    const next = this.stage === LAST && this.marathon ? this.lapPop() : POP_GOAL[this.stage]; add('Residents', this.pop, next);
     if (this.stage === 1) add('Power supplied', Math.round(s.power * 100), 100, '%');
     if (this.stage === 2) { add('Clean water', Math.round(s.wat * 100), 100, '%'); add('Tons shipped a month', s.ship, 300); }
     if (this.stage === 3) { add('Highway grade', this.tier, 3); add('Rail depots and ports', this.count('depot') + this.count('port'), 1); }
-    if (this.stage === 4) { add('Happiness', Math.round(this.happy), 60, '%'); add('Tons shipped a month', s.ship, 2000 + this.lap * 500); }
+    if (this.stage === 4) { add('Happiness', Math.round(this.happy), 60, '%'); add('Tons shipped a month', s.ship, 2000); }
+    if (this.stage === 5) { add('Airport', this.count('airport'), 1); add('Transit lines and stations', this.rides(), 3); }
+    if (this.stage === LAST) { add('Happiness', Math.round(this.happy), 60, '%'); add('Tons shipped a month', s.ship, 4000 + this.lap * 500); if (!this.lap) g.push({ t: 'Year', v: this.year(), n: 2020, ok: this.year() >= 2020, y: 1 }); }
     return g;
   }
   advice() {
@@ -436,7 +462,8 @@ class City {
     if (s.power < 1) a.push([1.6 - s.power, 'Not enough power. Build a power station.']); else if (s.need > s.mw * 0.88 && this.pop > 100) a.push([0.5, 'Power is almost used up.']);
     if (this.stage === 0 && !s.mw && this.pop > 90) a.push([0.6, 'Homes will want power at 150 residents. Plan a power station.']);
     if (s.wat < 1) a.push([1.4 - s.wat, 'People need clean water. Build a water works on the shore.']);
-    if (s.jam > 0.12) a.push([0.4 + s.jam, 'Traffic is backing up. Widen a street to an avenue or raise the highway grade.']);
+    if (s.jam > 0.12) a.push([0.4 + s.jam, this.stage > 2 ? 'Traffic is backing up. A tram, metro or avenue would clear it.' : 'Traffic is backing up. Widen a street to an avenue or raise the highway grade.']);
+    if (this.stage === 5 && !this.count('airport')) a.push([0.5, 'A world city needs an airport. Find a long flat site at the edge of town.']);
     if (s.wait > s.cap * 0.05 || (s.made > s.cap * 0.93)) a.push([0.75, 'Goods are piling up. A better highway, a rail depot or a port ships more and brings jobs.']);
     if (s.sch < 0.8) a.push([0.7 - s.sch / 3, 'Families want a school.']); if (s.hos < 0.8) a.push([0.65 - s.hos / 3, 'The city needs a hospital.']);
     if (s.smog > 0.2) a.push([0.55, 'Smoke is drifting over homes. Plant trees or paint an industry zone farther out.']);
@@ -455,15 +482,15 @@ class City {
     this.money += s.net; this.exportTotal += s.ship; this.happy += (s.happy - this.happy) * 0.15; this.peak = Math.max(this.peak, this.pop);
     for (const b of this.B.values()) if (b.t === 'R') { const c = SPEC.R[b.l].cap; if (s.dR > -0.15 && b.pop < c) b.pop = Math.min(c, b.pop + Math.max(1, c * 0.15)); else if (s.dR < -0.4 && b.pop > c * 0.6 && this.rnd() < 0.3) b.pop = Math.max(0, b.pop - Math.max(1, c * 0.05)); }
     // lots
-    const steps = Math.min(13, 1 + Math.floor(this.pop / 420)); let miss = 0;
+    const steps = Math.min(8, 1 + Math.floor(this.pop / 500)); let miss = 0;
     for (let i = 0; i < steps; i++) {
       const w = [['R', Math.max(0, s.dR) * 1.5], ['C', Math.max(0, s.dC) * 0.8], ['I', Math.max(0, s.dI) * 0.7]]; const tot = w[0][1] + w[1][1] + w[2][1]; if (tot < 0.05 || this.rnd() > 0.16 + tot * 0.25) continue;
       let q = this.rnd() * tot, t = 'R'; for (const [a, b] of w) { if (q < b) { t = a; break; } q -= b; }
-      const top = t === 'I' ? Math.min(3, this.stage) : this.stage + 1 + (this.lap ? 1 : 0), lim = s.power < 0.95 || (this.stage > 0 && !s.mw) ? 1 : s.wat < 0.95 ? 2 : 6;
-      const mx = Math.min(top, lim, t === 'I' ? 3 : 6), renew = this.rnd() < 0.42 + this.density * 0.14 && this.pop > 60;
+      const top = t === 'I' ? Math.min(3, this.stage) : Math.min(this.stage + 1, this.year() >= 2000 ? 7 : this.year() >= 1970 ? 6 : this.year() >= 1935 ? 5 : 4), lim = s.power < 0.95 || (this.stage > 0 && !s.mw) ? 1 : s.wat < 0.95 ? 2 : 7;
+      const mx = Math.min(top, lim, t === 'I' ? 3 : 7), renew = this.rnd() < 0.42 + this.density * 0.14 + (this.boxed ? 0.25 : 0) && this.pop > 60;
       if (renew && mx > 1) {
         let c = null, cv = -1; const all = this.pool(t);
-        for (let j = 0; j < 12 && all.length; j++) { const b = all[Math.floor(this.rnd() * all.length)]; if (!this.B.has(b.id) || b.l >= mx) continue; const v = this.val[I(b.x, b.y)] + (t === 'I' ? 0.5 : 0) + this.density * 0.05; if (v >= VAL_NEED[b.l + 1] && v - b.l * 0.1 > cv) { cv = v - b.l * 0.1; c = b; } }
+        for (let j = 0; j < 12 && all.length; j++) { const b = all[Math.floor(this.rnd() * all.length)]; if (!this.B.has(b.id) || b.l >= mx) continue; const v = this.val[I(b.x, b.y)] + (t === 'I' ? 0.5 : 0) + this.density * 0.05; if (v >= this.valNeed(b.l + 1) && v - b.l * 0.1 > cv) { cv = v - b.l * 0.1; c = b; } }
         if (c && this.grow(c)) continue;
       }
       if (!this.build(t, t === 'I' && mx > 1 && this.rnd() < 0.5 ? 2 : 1)) miss++;
@@ -476,14 +503,38 @@ class City {
     // milestones
     this.stats();
     if (this.goals().every(g => g.ok)) {
-      if (this.stage < 4) { this.stage++; const gift = [0, 2500, 6000, 15000, 40000][this.stage]; this.money += gift; this.say(this.name + ' is now a ' + STAGES[this.stage] + '. The state sends a grant of $' + gift.toLocaleString('en-US') + '.'); this.levelUp = this.stage; }
-      else if (this.marathon) { const gift = 20000 + this.lap * 10000; this.lap++; this.money += gift; this.lapUp = gift; this.say(this.name + ' passed a marathon milestone. The state sends $' + gift.toLocaleString('en-US') + '.'); }
+      if (this.stage < LAST) { this.stage++; this.party = this.name + ' becomes a ' + STAGES[this.stage]; const gift = [0, 2500, 6000, 15000, 40000, 70000, 120000][this.stage]; this.money += gift; this.say(this.name + ' is now a ' + STAGES[this.stage] + '. The state sends a grant of $' + gift.toLocaleString('en-US') + '.'); this.levelUp = this.stage; }
+      else if (this.marathon) { const gift = 20000 + this.lap * 10000; this.lap++; this.money += gift; this.lapUp = gift; this.party = 'Marathon milestone parade'; this.say(this.name + ' passed a marathon milestone. The state sends $' + gift.toLocaleString('en-US') + '.'); }
       else if (!this.won) { this.won = true; this.over = 'win'; }
     }
+    if (this.month % 300 === 0) this.party = 'Founding Day, ' + this.year();
+    else if (this.month % 12 === 8 && !this.party && this.pop > 250 && this.happy > 62 && this.month - this.partyAt > 72 && this.rnd() < 0.3) this.party = ['Harvest festival', 'Street fair', 'Music festival', 'Lantern parade', 'Food festival'][Math.floor(this.rnd() * 5)];
+    if (this.party && this.partyAt !== this.month) { this.partyAt = this.month; this.joy = 9; this.say(this.party + '.'); }
+    this.joy *= 0.955;
+    this.renovate();
     this.debt = this.money >= 0 ? 0 : s.net < 0 ? this.debt + 1 : this.debt; if (this.debt === 6) this.say('Six months in debt. Six more and the bank closes the town.');
     if (this.debt >= 12) this.over = 'broke'; else if (this.month > 24 && this.pop < 5) this.over = 'empty'; else if (!this.won && !this.marathon && this.year() >= END_YEAR) this.over = 'time';
     if (this.month % 6 === 0) { this.hist.push([this.pop, Math.round(this.money), s.ship]); if (this.hist.length > 400) this.hist = this.hist.filter((_, i) => i % 2); }
   }
+  renovate() { // old lots are rebuilt in the style of the day, a few stay historic
+    const e = this.era(); if (!e) return; const all = this.pool(['R', 'C', 'I'][this.month % 3]);
+    for (let i = 0; i < 1 + all.length / 110 && all.length; i++) { const b = all[Math.floor(this.rnd() * all.length)]; if (eraOf(b) < e && b.v % 7 && this.month - b.m > 200) { b.m = this.month; this.touch(b.x, b.y, b.w, b.h); } }
+  }
+  festival() { const c = this.festCost(); if (this.money < c || this.month - this.partyAt < 12) return false; this.money -= c; this.partyAt = this.month; this.joy = 9; this.party = 'City festival'; this.say('The city throws a festival.'); return true; }
+  festCost() { return 200 + Math.round(this.pop * 0.35 / 10) * 10; }
+  paradeRoute() { // the best straight run of street close to town hall
+    let best = null, bs = -1e9;
+    const scan = (v) => { for (let a = 0; a < N; a++) { let s = -1; for (let q = 0; q <= N; q++) { const k = q < N ? (v ? I(a, q) : I(q, a)) : -1, ok = k >= 0 && this.road[k] > 0 && this.road[k] < HIGHWAY && this.elev[k] >= 0 && !this.rail[k]; if (ok) { if (s < 0) s = q; continue; } if (s >= 0) { const c = v ? this.cy : this.cx, o = v ? this.cx : this.cy; let e = q - 1; if (e - s >= 4) { if (e - s > 17) { s = clamp(c - 8, s, e - 17); e = s + 17; } const d = Math.abs(a - o) + Math.max(0, s - c, c - e); const m = Math.min(e - s, 14) - d * 0.8; if (m > bs) { bs = m; best = { v, a, s, e }; } } s = -1; } } } };
+    scan(true); scan(false); if (!best) return null; best.tiles = []; for (let q = best.s; q <= best.e; q++) best.tiles.push(best.v ? I(best.a, q) : I(q, best.a)); return best;
+  }
+  planTransit(kind, a, b) {
+    const bit = kind === 'tram' ? 1 : 2, near = ([x, y]) => { let o = null, d = 9; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) if (inB(x + i, y + j) && this.road[I(x + i, y + j)] && this.toHall.d[I(x + i, y + j)] < 1e8 && i * i + j * j < d) { d = i * i + j * j; o = [x + i, y + j]; } return o; };
+    const A = near(a), B = near(b); if (!A || !B) return { ok: false, why: 'Start and end on a street that reaches town.' };
+    const p = this.route(A, (x, y) => x === B[0] && y === B[1], (x, y) => this.road[I(x, y)] ? 1 : Infinity, 2); if (!p || p.length < 6) return { ok: false, why: 'Make the line at least six tiles long.' };
+    let c = 0; for (const [x, y] of p) if (!(this.tram[I(x, y)] & bit)) c += (kind === 'tram' ? 60 : 420) * (this.elev[I(x, y)] < 0 ? 2 : 1); return c ? { ok: true, path: p, cost: c, kind, bit } : { ok: false, why: 'That line already runs there.' };
+  }
+  buildTransit(r) { if (!r.ok || r.cost > this.money) return false; this.money -= r.cost; this.lines.push({ k: r.kind, p: r.path }); this.relay(); for (const [x, y] of r.path) this.touch(x, y); this.traffic(); this.stats(); this.say((r.kind === 'tram' ? 'Tram' : 'Monorail') + ' line opened.'); return true; }
+  relay() { this.tram.fill(0); this.lines = this.lines.filter(l => l.p.every(([x, y]) => this.road[I(x, y)])); for (const l of this.lines) for (const [x, y] of l.p) this.tram[I(x, y)] |= l.k === 'tram' ? 1 : 2; }
   pool(t) { const o = []; for (const b of this.B.values()) if (b.t === t) o.push(b); return o; }
 
   // ---------- player actions ----------
@@ -496,7 +547,7 @@ class City {
     const p = this.route(a, (x, y) => x === b[0] && y === b[1], (x, y) => { const k = I(x, y); if (blk(k) === Infinity || this.rail[k] === 2) return Infinity; return (this.road[k] ? 0.45 : 1) + blk(k) + (this.elev[k] < 0 ? 3 : this.elev[k] > HILL ? 5 : 0) + (this.rail[k] && !this.road[k] ? 6 : 0); }, 3);
     if (!p) return { ok: false, why: 'No route between those points.' };
     let c = 0, n = 0; const seen = new Set();
-    for (const [x, y] of p) { const k = I(x, y); if (blk(k) === Infinity) return { ok: false, why: 'A city building is in the way.' }; if (this.road[k] >= t) continue; n++; c += (t === STREET ? 16 : t === AVENUE ? 55 : HW_COST[this.tier]) * (this.elev[k] < 0 ? 5 : this.elev[k] > HILL ? 3 : 1); const id = this.bld[k]; if (id && !seen.has(id)) { seen.add(id); const q = this.B.get(id); if (q.t !== 'F') c += [0, 150, 400, 1500, 4000, 9000, 24000][q.l]; } }
+    for (const [x, y] of p) { const k = I(x, y); if (blk(k) === Infinity) return { ok: false, why: 'A city building is in the way.' }; if (this.road[k] >= t) continue; n++; c += (t === STREET ? 16 : t === AVENUE ? 55 : HW_COST[this.tier]) * (this.elev[k] < 0 ? 5 : this.elev[k] > HILL ? 3 : 1); const id = this.bld[k]; if (id && !seen.has(id)) { seen.add(id); const q = this.B.get(id); if (q.t !== 'F') c += [0, 150, 400, 1500, 4000, 9000, 24000, 50000][q.l]; } }
     if (!n) return { ok: false, why: 'That road is already built.' };
     const link = p.some(([x, y]) => this.road[I(x, y)] && this.toHall.d[I(x, y)] < 1e8) || [p[0], p[p.length - 1]].some(([x, y]) => [0, 1, 2, 3].some(n => inB(x + DX[n], y + DY[n]) && this.toHall.d[I(x + DX[n], y + DY[n])] < 1e8));
     return { ok: true, path: p, cost: Math.round(c), t, lost: seen.size, link };
@@ -505,8 +556,9 @@ class City {
   plan(t, cx, cy) {
     const P = PLANS[t], x = clamp(cx - (P.w >> 1), 1, N - 1 - P.w), y = clamp(cy - (P.h >> 1), 1, N - 1 - P.h), r = { ok: false, t, x, y, w: P.w, h: P.h, cost: P.cost };
     if (this.stage < P.stage) return { ...r, why: 'Unlocks when you become a ' + STAGES[P.stage] + '.' };
+    if (P.year && this.year() < P.year) return { ...r, why: 'Arrives in ' + P.year + '.' };
     let wet = 0, seam = 0, hit = 0;
-    for (let j = 0; j < P.h; j++) for (let i = 0; i < P.w; i++) { const k = I(x + i, y + j); if (this.elev[k] < 0) wet++; if (this.coal[k]) seam++; if (this.elev[k] > HILL) return { ...r, why: 'Too steep. Level the hill first.' }; if (this.road[k] || this.rail[k]) return { ...r, why: 'A road or track is in the way.' }; const id = this.bld[k]; if (id) { const q = this.B.get(id); if (!this.isAuto(q) || q.l > 2) return { ...r, why: 'That lot is taken.' }; if (q.t !== 'F') hit++; } }
+    for (let j = 0; j < P.h; j++) for (let i = 0; i < P.w; i++) { const k = I(x + i, y + j); if (this.elev[k] < 0) wet++; if (this.coal[k]) seam++; if (this.elev[k] > HILL) { if (t !== 'airport') return { ...r, why: 'Too steep. Level the hill first.' }; r.cost += 90; } if (this.rail[k] || this.road[k] > (t === 'airport' ? STREET : 0) || this.tram[k]) return { ...r, why: 'A road or track is in the way.' }; const id = this.bld[k]; if (id) { const q = this.B.get(id); if (!this.isAuto(q) || q.l > (t === 'airport' ? 4 : 2)) return { ...r, why: 'That lot is taken.' }; if (q.t !== 'F') hit += q.l * q.l; } }
     if (P.shore) { let near = wet; for (let j = -1; j <= P.h; j++) for (let i = -1; i <= P.w; i++) if (inB(x + i, y + j) && this.elev[I(x + i, y + j)] < 0) near++; if (!near) return { ...r, why: 'Needs to touch the water.' }; if (wet > P.w * P.h * 0.7) return { ...r, why: 'Too far out in the water.' }; } else if (wet) return { ...r, why: 'Cannot build on water.' };
     if (t === 'mine' && seam < 2) return { ...r, why: 'Place it on a dark coal seam.' };
     if (t === 'mill') { let c = 0; for (let j = -5; j < 7; j++) for (let i = -5; i < 7; i++) if (inB(x + i, y + j) && this.tree[I(x + i, y + j)] > 1) c++; if (c < 14) return { ...r, why: 'Needs more forest nearby.' }; }
@@ -532,6 +584,7 @@ class City {
     if (!r.ok || r.cost > this.money) return false; this.money -= r.cost;
     if (r.access) for (const [a, b] of r.access) this.pave(I(a, b), STREET);
     if (r.track) for (const [a, b] of r.track) { const k = I(a, b); if (this.bld[k]) this.remove(this.bld[k]); this.rail[k] = 1; this.tree[k] = 0; this.touch(a, b); }
+    if (r.t === 'airport') for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) { const k = I(r.x + i, r.y + j); this.road[k] = 0; if (this.elev[k] > HILL) this.elev[k] = HILL - 0.08; }
     let f = 2; const b = this.add(r.t, r.x, r.y, r.w, r.h, f, 1); this.network(); const d = this.door(b);
     if (d >= 0) { const dx = d % N, dy = (d / N) | 0; b.f = dy < b.y ? 0 : dy >= b.y + b.h ? 2 : dx < b.x ? 3 : 1; }
     if (r.lane) b.lane = r.lane; if (r.track) b.track = this.trainPath(r.track[0]);
@@ -563,23 +616,23 @@ class City {
     if (this.tree[k]) return { ok: true, what: 'Trees', cost: 5, x, y, w: 1, h: 1 };
     return { ok: false, why: 'Nothing to clear here.' };
   }
-  clear(x, y) { const c = this.clearInfo(x, y); if (!c.ok || c.cost > this.money) return false; this.money -= c.cost; const k = I(x, y); if (this.bld[k]) this.remove(this.bld[k]); else if (this.road[k]) this.road[k] = 0; else this.tree[k] = 0; this.touch(x, y); this.fields(); this.network(); this.landValue(); this.traffic(); this.stats(); return true; }
+  clear(x, y) { const c = this.clearInfo(x, y); if (!c.ok || c.cost > this.money) return false; this.money -= c.cost; const k = I(x, y); if (this.bld[k]) this.remove(this.bld[k]); else if (this.road[k]) { this.road[k] = 0; if (this.tram[k]) { this.relay(); this.touch(0, 0, N, N); } } else this.tree[k] = 0; this.touch(x, y); this.fields(); this.network(); this.landValue(); this.traffic(); this.stats(); return true; }
 
   // ---------- save ----------
   save() {
-    const o = {}; for (const q of ['seed', 'land', 'start', 'name', 'nextId', 'tier', 'tax', 'pull', 'density', 'money', 'month', 'stage', 'founded', 'over', 'won', 'debt', 'pop', 'happy', 'hist', 'log', 'cx', 'cy', 'xs', 'ys', 'exportTotal', 'peak', 'marathon', 'lap']) o[q] = this[q];
+    const o = {}; for (const q of ['seed', 'land', 'start', 'name', 'nextId', 'tier', 'tax', 'pull', 'density', 'money', 'month', 'stage', 'founded', 'over', 'won', 'debt', 'pop', 'happy', 'hist', 'log', 'cx', 'cy', 'xs', 'ys', 'exportTotal', 'peak', 'marathon', 'lap', 'lines', 'joy', 'looks', 'partyAt']) o[q] = this[q];
     o.elev = Array.from(this.elev, v => Math.round(v * 100)); for (const q of ['tree', 'coal', 'road', 'rail', 'zone']) o[q] = Array.from(this[q]).join(''); o.B = [...this.B.values()]; return JSON.stringify(o);
   }
   static load(t) {
     const o = JSON.parse(t), c = new City({ ...o, blank: true }); for (const q in o) if (!['elev', 'tree', 'coal', 'road', 'rail', 'zone', 'B'].includes(q)) c[q] = o[q];
     o.elev.forEach((v, i) => c.elev[i] = v / 100); for (const q of ['tree', 'coal', 'road', 'rail', 'zone']) for (let i = 0; i < NN; i++) c[q][i] = +o[q][i];
     for (const b of o.B) { c.B.set(b.id, b); for (let j = 0; j < b.h; j++) for (let i = 0; i < b.w; i++) c.bld[I(b.x + i, b.y + j)] = b.id; }
-    c.rnd = rngFrom(c.seed * 31 + c.month); c.fields(); if (c.founded) { c.network(); c.landValue(); c.traffic(); c.stats(); } return c;
+    c.rnd = rngFrom(c.seed * 31 + c.month); c.relay(); c.fields(); if (c.founded) { c.network(); c.landValue(); c.traffic(); c.stats(); } return c;
   }
 }
 function nameOf(b) {
-  if (b.t === 'R') return ['', 'House', 'Row houses', 'Apartments', 'Mid rise apartments', 'Residential tower', 'Residential skyscraper'][b.l];
-  if (b.t === 'C') return ['', 'Corner shop', 'Main street store', 'Department store', 'Office block', 'Office tower', 'Office skyscraper'][b.l];
+  if (b.t === 'R') return ['', 'House', 'Row houses', 'Apartments', 'Mid rise apartments', 'Residential tower', 'Residential skyscraper', 'Garden arcology'][b.l];
+  if (b.t === 'C') return ['', 'Corner shop', 'Main street store', 'Department store', 'Office block', 'Office tower', 'Office skyscraper', 'Sky campus'][b.l];
   if (b.t === 'I') return ['', 'Workshop', 'Factory', 'Industrial works'][b.l];
   if (b.t === 'F') return 'Farm'; if (b.t === 'hall') return 'Town hall'; return PLANS[b.t].name;
 }
@@ -595,7 +648,7 @@ class Painter {
   flush() {
     const d = this.c.dirty; if (!d.length) return; if (d.some(r => r[2] >= N)) { d.length = 0; this.c.dirty = []; this.paintTop(0, 0, N, N); return; }
     const t0 = performance.now(); let n = 0;
-    while (d.length && (n++ < 6 || performance.now() - t0 < 7)) { const [x, y, w, h] = d.shift(); if (this.terrain) this.paintGround(x - 1, y - 1, w + 2, h + 2); this.paintTop(x - 1, y - 6, w + 3, h + 8); }
+    while (d.length && (n++ < 6 || performance.now() - t0 < 7)) { const [x, y, w, h] = d.shift(); if (this.terrain) this.paintGround(x - 1, y - 1, w + 2, h + 2); this.paintTop(x - 2, y - 8, w + 5, h + 10); }
   }
   elevAt(fx, fy) { const E = this.c.elev; const x = clamp(fx - 0.5, 0, N - 1.001), y = clamp(fy - 0.5, 0, N - 1.001), a = x | 0, b = y | 0, u = x - a, v = y - b, k = b * N + a; return (E[k] * (1 - u) + E[k + 1] * u) * (1 - v) + (E[k + N] * (1 - u) + E[k + N + 1] * u) * v; }
   paintGround(x0, y0, w, h) {
@@ -618,9 +671,9 @@ class Painter {
   paintTop(x0, y0, w, h) {
     x0 = Math.max(0, x0); y0 = Math.max(0, y0); const x1 = Math.min(N, x0 + w), y1 = Math.min(N, y0 + h); if (x1 <= x0 || y1 <= y0) return;
     const g = this.tx, C = this.c; g.save(); g.beginPath(); g.rect(x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T); g.clip(); g.clearRect(x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T);
-    const a = Math.max(0, x0 - 4), b = Math.min(N, x1 + 2), c = Math.max(0, y0 - 3), d = Math.min(N, y1 + 8), seen = new Set(), items = [];
+    const a = Math.max(0, x0 - 9), b = Math.min(N, x1 + 2), c = Math.max(0, y0 - 3), d = Math.min(N, y1 + 10), seen = new Set(), items = [];
     for (let y = c; y < d; y++) for (let x = a; x < b; x++) { const id = C.bld[I(x, y)]; if (id && !seen.has(id)) { seen.add(id); const o = C.B.get(id); items.push([o.y + o.h, o.x, o]); this.lot(g, o); } else if (!id && C.tree[I(x, y)] && !C.road[I(x, y)] && !C.rail[I(x, y)]) items.push([y + 1, x, null]); }
-    this.roads(g, a, c, b, d); this.rails(g, a, c, b, d);
+    this.roads(g, a, c, b, d); this.transit(g, a, c, b, d); this.rails(g, a, c, b, d);
     items.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
     for (const [y, x, o] of items) if (o) this.building(g, o); else this.woods(g, x, y - 1);
     g.restore();
@@ -661,6 +714,13 @@ class Painter {
     });
     g.lineJoin = 'miter';
   }
+  transit(g, x0, y0, x1, y1) { // tram rails set in the street, monorail beam on posts
+    const M = this.c.tram; for (const bit of [1, 2]) { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      if (!(M[I(x, y)] & bit)) continue; const cx = (x + 0.5) * T, cy = (y + 0.5) * T, h = T / 2, n = []; for (let i = 0; i < 4; i++) { const a = x + DX[i], b = y + DY[i]; if (inB(a, b) && M[I(a, b)] & bit) n.push(i); }
+      const go = () => { g.beginPath(); if (n.length === 2 && (n[0] + 2) % 4 !== n[1]) { g.moveTo(cx + DX[n[0]] * h, cy + DY[n[0]] * h); g.quadraticCurveTo(cx, cy, cx + DX[n[1]] * h, cy + DY[n[1]] * h); } else for (const i of n) { g.moveTo(cx, cy); g.lineTo(cx + DX[i] * h, cy + DY[i] * h); } }; g.lineCap = 'butt';
+      if (bit === 1) { go(); g.strokeStyle = '#4f4a46'; g.lineWidth = 4.6; g.stroke(); g.strokeStyle = '#a5a099'; g.lineWidth = 2.8; g.stroke(); }
+      else { g.save(); g.translate(4, 5); go(); g.strokeStyle = 'rgba(40,40,50,.2)'; g.lineWidth = 6; g.stroke(); g.restore(); g.fillStyle = '#cfd3d6'; g.fillRect(cx - 5, cy - 5, 10, 10); go(); g.strokeStyle = '#8f999f'; g.lineWidth = 6.4; g.stroke(); g.strokeStyle = '#f4f6f6'; g.lineWidth = 4.2; g.stroke(); } } }
+  }
   rails(g, x0, y0, x1, y1) {
     const L = this.c.rail, E = this.c.elev; g.lineCap = 'butt';
     for (const pass of [0, 1, 2]) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
@@ -684,9 +744,59 @@ class Painter {
   units(g, x, y, w, h, v, n) { for (let i = 0; i < n; i++) { const a = x + 4 + hash2(v, i, 1) * (w - 12), b = y + 4 + hash2(v, i, 2) * (h - 11); g.fillStyle = 'rgba(40,40,40,.25)'; g.fillRect(a + 1.5, b + 1.5, 5, 4); g.fillStyle = '#e8e6df'; g.fillRect(a, b, 5, 4); g.fillStyle = '#a9a69e'; g.beginPath(); g.arc(a + 2.5, b + 2, 1.3, 0, 7); g.fill(); } }
   tank(g, x, y, r) { g.fillStyle = 'rgba(40,40,40,.25)'; g.beginPath(); g.arc(x + 2, y + 3, r, 0, 7); g.fill(); g.fillStyle = '#9a7757'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#b8926d'; g.beginPath(); g.arc(x - 0.5, y - 1, r * 0.72, 0, 7); g.fill(); }
   stack(g, x, y, z, r) { g.fillStyle = 'rgba(48,44,40,.2)'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + z * 0.55, y + z * 0.25); g.lineTo(x + z * 0.55 + r, y + z * 0.25 + r); g.lineTo(x + r, y + r); g.fill(); g.fillStyle = '#b4684a'; g.fillRect(x - r, y - z, r * 2, z); g.fillStyle = '#d08a68'; g.fillRect(x - r, y - z, r * 0.8, z); g.fillStyle = '#efe6d8'; g.fillRect(x - r, y - z + 4, r * 2, 3); g.fillStyle = '#5c5048'; g.beginPath(); g.ellipse(x, y - z, r, r * 0.55, 0, 0, 7); g.fill(); }
+  rbox(g, x, y, w, h, z, wall, roof, r) { // rounded tower
+    const path = (Y, H) => { g.beginPath(); g.moveTo(x + r, Y); g.arcTo(x + w, Y, x + w, Y + H, r); g.arcTo(x + w, Y + H, x, Y + H, r); g.arcTo(x, Y + H, x, Y, r); g.arcTo(x, Y, x + w, Y, r); g.closePath(); }; const s = Math.min(30, z * 0.5);
+    g.save(); g.translate(s, s * 0.45); path(y - z * 0.1, h + z * 0.1); g.fillStyle = 'rgba(48,50,60,.2)'; g.fill(); g.restore(); path(y - z, h + z); g.fillStyle = rgb(wall); g.fill(); path(y - z, h); g.fillStyle = rgb(roof); g.fill(); g.strokeStyle = rgb(roof, 0.84); g.lineWidth = 1; g.stroke();
+  }
+  panels(g, x, y, n) { for (let i = 0; i < n; i++) { g.fillStyle = '#3d5f86'; g.fillRect(x + i * 6, y, 5, 7); g.fillStyle = 'rgba(190,220,240,.6)'; g.fillRect(x + i * 6, y, 5, 2); } }
+  bands(g, x, y, w, z, col, step, th) { g.fillStyle = col; for (let b = 3; b + th <= z - 1; b += step) g.fillRect(x + 1.5, y - z + b, w - 3, th); }
+  garden(g, x, y, w, h, v) { g.fillStyle = '#93b86f'; g.fillRect(x, y, w, h); for (let i = 0; i < 2 + w / 16; i++) this.tree(g, x + 5 + hash2(v, i, 5) * Math.max(1, w - 10), y + 4 + hash2(v, i, 6) * Math.max(1, h - 8), 3.4, i % 3); }
+  airport(g, o, x, y, w, h) {
+    const e = eraOf(o), now = this.c.era(); g.fillStyle = '#a9bd80'; g.fillRect(x, y, w, h); g.fillStyle = now > 0 ? '#8a8a8a' : '#c0a878'; g.fillRect(x + 2, y + h - 34, w - 4, 26); g.strokeStyle = '#f5f3ea'; g.lineWidth = 1.6; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(x + 26, y + h - 21); g.lineTo(x + w - 26, y + h - 21); g.stroke(); g.setLineDash([]); g.fillStyle = '#f5f3ea'; for (let i = 0; i < 4; i++) { g.fillRect(x + 7, y + h - 31 + i * 5.6, 12, 2.6); g.fillRect(x + w - 19, y + h - 31 + i * 5.6, 12, 2.6); }
+    g.fillStyle = '#b5b3ac'; g.fillRect(x + 20, y + 30, w - 40, 42); g.strokeStyle = '#e8b23e'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x + 60, y + 70); g.lineTo(x + 60, y + h - 22); g.moveTo(x + w - 60, y + 70); g.lineTo(x + w - 60, y + h - 22); g.stroke();
+    if (now < 2) { this.box(g, x + 46, y + 14, 92, 20, 13, [238, 230, 210], [198, 176, 146]); this.windows(g, x + 46, y + 34, 92, 13, 'rgba(86,112,126,.8)', 7, 7); this.box(g, x + 156, y + 12, 52, 26, 14, [206, 196, 176], [150, 154, 150]); }
+    else { this.rbox(g, x + 34, y + 14, 136, 20, 15, [176, 206, 216], [240, 242, 240], 8); this.bands(g, x + 40, y + 34, 124, 15, 'rgba(255,255,255,.6)', 5, 1.6); for (let i = 0; i < 3; i++) { g.fillStyle = '#e6e8e6'; g.fillRect(x + 58 + i * 42, y + 32, 7, 20); } this.box(g, x + 188, y + 12, 40, 26, 14, [226, 226, 220], [190, 198, 200]); }
+    this.box(g, x + 18, y + 22, 11, 11, 32, [240, 236, 226], [224, 122, 42]); g.fillStyle = 'rgba(110,170,190,.95)'; g.fillRect(x + 17, y - 8, 13, 5);
+    for (let i = 0; i < 3; i++) this.plane(g, x + 62 + i * 42, y + 60, 0.72, -Math.PI / 2, now, i);
+  }
+  plane(g, x, y, s, a, era, v = 0) { g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); const c = ['#e07a2a', '#3f8a94', '#b5483a'][v % 3]; g.fillStyle = '#fbfaf5'; g.strokeStyle = '#a9a9a6'; g.lineWidth = 0.7;
+    const poly = p => { g.beginPath(); p.forEach(q => g.lineTo(q[0], q[1])); g.closePath(); g.fill(); g.stroke(); };
+    if (era < 2) { poly([[5, -20], [10, -20], [11, 20], [6, 20]]); poly([[-15, -7], [-11, -7], [-11, 7], [-15, 7]]); } else if (era < 4) { poly([[6, 0], [-6, -22], [-11, -22], [-3, 0], [-11, 22], [-6, 22]]); poly([[-14, 0], [-20, -8], [-23, -8], [-20, 0], [-23, 8], [-20, 8]]); } else poly([[14, 0], [-14, -22], [-20, -20], [-13, 0], [-20, 20], [-14, 22]]);
+    g.beginPath(); g.ellipse(0, 0, era < 2 ? 16 : 22, 3.6, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = c; g.fillRect(era < 2 ? -16 : -22, -1.2, 7, 2.4); g.restore(); }
+  modern(g, o, era, x, y, w, h) { // the same lots in later styles
+    const v = o.v, t = o.t, l = o.l, pick = a => a[v % a.length], tall = (v >> 4) % 10 / 10, vert = o.f % 2 === 0;
+    if (t === 'R' && l <= 2) {
+      const q = 4, A = vert ? w - 7 : (l === 1 ? 24 : 30), B = vert ? (l === 1 ? 20 : 27) : h - 7; let X = x + (w - A) / 2, Y = y + (h - B) / 2 + 2; if (o.f === 0) Y = y + q + 5; if (o.f === 2) Y = y + h - B - q; if (o.f === 1) X = x + w - A - q; if (o.f === 3) X = x + q;
+      const bx = o.f === 1 ? x + 10 : o.f === 3 ? x + w - 10 : x + w / 2, by = o.f === 0 ? y + h - 10 : o.f === 2 ? y + 10 : y + h / 2;
+      if (era >= 2 && v % 3 === 0) { g.fillStyle = '#efe9da'; g.fillRect(bx - 8, by - 6, 16, 12); g.fillStyle = '#62bfd6'; g.fillRect(bx - 6, by - 4, 12, 8); } else this.tree(g, bx, by, 5, v % 4); g.fillStyle = '#cfcabc'; if (o.f === 2) g.fillRect(X + A - 8, Y + B, 6, y + h - Y - B); else if (o.f === 0) g.fillRect(X + A - 8, y, 6, Y - y);
+      if (era === 1) { this.gable(g, X, Y, A, B, 6, pick([[250, 240, 220], [222, 236, 226], [250, 226, 206], [230, 232, 244]]), pick([[122, 148, 142], [196, 122, 84], [142, 126, 140], [176, 158, 110]]), !vert); return; }
+      const z = l === 1 ? 7 : 12, wall = era === 2 ? pick([[240, 226, 200], [206, 176, 140], [226, 232, 228]]) : era === 3 ? pick([[246, 246, 242], [196, 170, 142], [178, 186, 190]]) : [250, 251, 252], roof = era === 2 ? pick([[214, 200, 176], [190, 170, 150], [200, 206, 200]]) : era === 3 ? [208, 212, 212] : [240, 243, 244];
+      if (era === 4) this.rbox(g, X, Y, A, B, z, wall, roof, 6); else this.box(g, X, Y, A, B, z, wall, roof); this.bands(g, X + 1, Y + B, A - 2, z + 1, 'rgba(110,162,184,.85)', 6, 2.6);
+      if (era === 2) { g.fillStyle = pick(['#d9793a', '#4f9a96', '#d8a13e']); g.fillRect(X + 2, Y + B - 4.6, 4, 4.6); } if (era >= 3 && v % 2) this.panels(g, X + 4, Y - z + 4, Math.floor((A - 6) / 6)); if (era === 4 && !(v % 2)) this.garden(g, X + 5, Y - z + 5, A - 10, B - 10, v); return;
+    }
+    if (t === 'I') {
+      const z = [0, 11, 14, 18][l], X = x + 3, Y = y + 5, A = w - 6, B = h - 9; const wall = era === 1 ? pick([[226, 204, 172], [206, 214, 206]]) : pick([[240, 240, 236], [214, 222, 226], [234, 226, 212]]), rf = era === 1 ? [176, 176, 166] : era >= 3 ? [226, 230, 230] : [204, 206, 202];
+      this.box(g, X, Y, A, B, z, wall, rf); g.fillStyle = pick(['#d9793a', '#3f8a94', '#5b7f4c', '#a8553f']); g.fillRect(X, Y + B - z, A, 2.6); g.fillStyle = '#8d9599'; for (let a = 6; a + 7 < A; a += 12) g.fillRect(X + a, Y + B - 7, 7, 7); if (era >= 3) { for (let r = 0; r < Math.floor((B - 8) / 10); r++) this.panels(g, X + 5, Y - z + 5 + r * 10, Math.floor((A - 10) / 6)); } else this.units(g, X, Y - z, A, B, v, 5); if (l > 1 && era < 3) this.stack(g, X + A - 9, Y + 12, 24 + l * 4, 3); return;
+    }
+    if (t === 'C' && l <= 2) { const z = l === 1 ? 9 : 14; this.box(g, x + 2.5, y + 4, w - 5, h - 7, z, era === 1 ? pick([[244, 226, 196], [214, 230, 222]]) : [244, 244, 240], era === 1 ? [206, 190, 164] : [214, 218, 216]); g.fillStyle = 'rgba(120,176,196,.9)'; g.fillRect(x + 4.5, y + h - 9, w - 9, 5); g.fillStyle = pick(era === 4 ? ['#ff8a3c', '#2cc4c9', '#c86ae0'] : ['#e07a2a', '#d2483a', '#2f8f98', '#e0a92e']); g.fillRect(x + 2.5, y + h - 3 - z, w - 5, 3); if (era > 1) g.fillRect(x + w - 9, y + h - 12 - z, 3.4, 10); return; }
+    const z = [0, 0, 0, 18, 34, 58, 82, 104][l] * (0.88 + tall * 0.34), res = t === 'R', m = l >= 5 ? 7 : 4, X = x + m, Y = y + m + 2, A = w - m * 2, B = h - m * 2, F = Y + B;
+    if (era === 1) { // stepped deco
+      const wall = res ? pick([[240, 218, 184], [226, 190, 156], [236, 228, 210]]) : pick([[234, 222, 196], [214, 206, 188], [198, 212, 206]]), rf = [214, 200, 172], z1 = l > 3 ? z * 0.66 : z; this.box(g, X, Y, A, B, z1, wall, rf); g.fillStyle = 'rgba(92,116,128,.72)'; for (let a = 4; a + 3 < A; a += 6) g.fillRect(X + a, F - z1 + 4, 2.6, z1 - 8); g.fillStyle = pick(['#d9793a', '#3f8a80', '#c89b3a']); g.fillRect(X, F - z1, A, 2.2);
+      if (l > 3) { const i = 8, z2 = z * 0.34, Y2 = Y - z1 + i; this.box(g, X + i, Y2, A - i * 2, B - i * 2, z2, wall, rf); g.fillStyle = 'rgba(92,116,128,.72)'; for (let a = 4; a + 3 < A - i * 2; a += 6) g.fillRect(X + i + a, Y2 + B - i * 2 - z2 + 3, 2.6, z2 - 5); if (l > 4) { const px = X + A / 2, py = Y2 - z2 + (B - i * 2) / 2; g.fillStyle = '#d9793a'; g.beginPath(); g.moveTo(px - 5, py + 4); g.lineTo(px, py - 24); g.lineTo(px + 5, py + 4); g.fill(); } } else this.units(g, X, Y - z1, A, B, v, 2); return;
+    }
+    if (era === 2) { // slab and curtain wall
+      const gl = !res || v % 2, wall = gl ? pick([[124, 160, 170], [164, 150, 124], [140, 156, 150]]) : pick([[222, 214, 200], [206, 200, 192]]), sl = l > 4 ? 6 : 0; if (sl) this.box(g, X - 4, Y + 2, A + 8, B, 9, [222, 218, 208], [206, 202, 190]); this.box(g, X + sl, Y, A - sl * 2, B, z, wall, [210, 208, 200]); this.bands(g, X + sl, F, A - sl * 2, z, gl ? 'rgba(236,244,244,.6)' : 'rgba(96,124,138,.7)', 5, gl ? 1.5 : 2.8); if (!gl) { g.fillStyle = pick(['#d9793a', '#4f9a96', '#d8a13e']); g.fillRect(X + sl, F - z + 3, 3, z - 5); } this.units(g, X + sl, Y - z, A - sl * 2, B, v, 4); return;
+    }
+    if (era === 3) { // blue glass with terraces
+      const wall = pick([[128, 186, 208], [150, 200, 206], [116, 168, 198], [184, 204, 200]]), z1 = l > 4 ? z * 0.7 : z; this.box(g, X, Y, A, B, z1, wall, [226, 230, 228]); this.bands(g, X, F, A, z1, 'rgba(255,255,255,.42)', 4, 1.1); g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.moveTo(X + A * 0.12, F); g.lineTo(X + A * 0.42, F - z1); g.lineTo(X + A * 0.6, F - z1); g.lineTo(X + A * 0.3, F); g.fill();
+      if (l > 4) { this.garden(g, X + 3, Y - z1 + 3, A - 6, B - 6, v); const a2 = A * 0.58, X2 = X + (v % 2 ? 5 : A - a2 - 5), Y2 = Y - z1 + 4, b2 = B - 11, z2 = z * 0.3; this.box(g, X2, Y2, a2, b2, z2, wall, [232, 236, 236]); this.bands(g, X2, Y2 + b2, a2, z2, 'rgba(255,255,255,.45)', 4, 1.1); if (!res) { g.strokeStyle = '#e07a2a'; g.lineWidth = 1.4; g.beginPath(); g.arc(X2 + a2 / 2, Y2 - z2 + b2 / 2, 6, 0, 7); g.stroke(); } } else if (v % 2) this.garden(g, X + 5, Y - z1 + 5, A - 10, B - 10, v); else this.panels(g, X + 5, Y - z1 + 6, Math.floor((A - 8) / 6)); return;
+    }
+    const glow = pick(['#22c3cf', '#ff8a3c', '#c46be0', '#5ac86a']); this.rbox(g, X, Y, A, B, z, [242, 247, 249], [250, 252, 252], Math.min(A, B) * 0.3); this.bands(g, X + 3, F - 2, A - 6, z - 3, 'rgba(136,190,208,.7)', 6, 2.6); g.fillStyle = glow; g.fillRect(X + A * 0.5 - 1.2, F - z + 4, 2.4, z - 8); g.strokeStyle = glow; g.lineWidth = 1.6; g.beginPath(); g.ellipse(X + A / 2, Y - z + B / 2, A * 0.36, B * 0.36, 0, 0, 7); g.stroke(); if (l > 4) { for (let i = 1; i < 3; i++) { const yy = F - z * i / 3; for (let q = 0; q < 3; q++) this.tree(g, X + 6 + q * (A - 12) / 2, yy, 3, q); } } this.garden(g, X + A * 0.3, Y - z + B * 0.32, A * 0.4, B * 0.36, v);
+  }
   building(g, o) {
     const x = o.x * T, y = o.y * T, w = o.w * T, h = o.h * T, v = o.v, t = o.t, pick = a => a[v % a.length], tall = (v >> 4) % 10 / 10;
     const ROOF = [[186, 98, 66], [150, 92, 70], [120, 112, 108], [168, 120, 82], [134, 102, 92], [98, 112, 122]], WALL = [[244, 234, 212], [232, 214, 186], [222, 226, 220], [240, 220, 200], [214, 196, 172]], BRICK = [[190, 112, 84], [204, 142, 104], [178, 124, 100], [222, 196, 158], [206, 186, 160]];
+    const era = 'RCI'.includes(t) ? eraOf(o) : 0; if (era) { this.modern(g, o, era, x, y, w, h); return; }
     if (t === 'R' && o.l <= 2) {
       const vert = o.f % 2 === 0, hw = o.l === 1 ? 16 + (v % 4) : 21, hd = o.l === 1 ? 17 + ((v >> 3) % 5) : 27, q = 5; let X, Y, A = vert ? hw : hd, B = vert ? hd : hw;
       if (o.f === 0) { X = x + (w - A) / 2; Y = y + q + 4; } else if (o.f === 2) { X = x + (w - A) / 2; Y = y + h - B - q; } else if (o.f === 1) { X = x + w - A - q; Y = y + (h - B) / 2 + 3; } else { X = x + q; Y = y + (h - B) / 2 + 3; }
@@ -712,6 +822,9 @@ class Painter {
     }
     if (t === 'F') { const X = o.w > o.h ? x + w - 27 : x + w - 25, Y = y + h - 23; this.gable(g, X, Y, 17, 15, 8, [226, 214, 196], [172, 72, 54], true); g.fillStyle = 'rgba(48,44,40,.22)'; g.beginPath(); g.arc(X - 5, Y + 10, 4.6, 0, 7); g.fill(); g.fillStyle = '#d5d2c8'; g.beginPath(); g.arc(X - 7, Y + 6, 4.4, 0, 7); g.fill(); g.fillStyle = '#b5b1a5'; g.beginPath(); g.arc(X - 7, Y + 6, 2, 0, 7); g.fill(); return; }
     if (t === 'park') { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28 + v; this.tree(g, x + w / 2 + Math.cos(a) * w * 0.38, y + h / 2 + Math.sin(a) * h * 0.38, 5 + (v >> i) % 3, (v + i) % 4); } return; }
+    if (t === 'metro') { const e = eraOf(o); g.fillStyle = '#e4e0d4'; g.fillRect(x + 2, y + 2, w - 4, h - 4); g.fillStyle = '#4c4a4c'; g.fillRect(x + 7, y + 12, 14, 9); g.fillStyle = '#8c8a88'; for (let i = 0; i < 4; i++) g.fillRect(x + 7, y + 12 + i * 2.4, 14, 1); g.fillStyle = e > 2 ? 'rgba(120,200,215,.75)' : '#5f8a80'; g.fillRect(x + 5, y + 6, 18, 7); g.fillStyle = '#2f8f98'; g.beginPath(); g.arc(x + 14, y + 5, 5, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + 11.5, y + 7); g.lineTo(x + 12.6, y + 3); g.lineTo(x + 14, y + 5.6); g.lineTo(x + 15.4, y + 3); g.lineTo(x + 16.5, y + 7); g.stroke(); return; }
+    if (t === 'solar') { for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) { const a = x + 5 + i * 15.4, b = y + 6 + r * 16; g.fillStyle = 'rgba(48,44,40,.2)'; g.fillRect(a + 2, b + 3, 12, 10); g.fillStyle = '#35587e'; g.fillRect(a, b, 12, 10); g.fillStyle = 'rgba(170,210,235,.55)'; g.beginPath(); g.moveTo(a, b); g.lineTo(a + 7, b); g.lineTo(a, b + 7); g.fill(); g.strokeStyle = '#c9d6df'; g.lineWidth = 0.7; g.strokeRect(a, b, 12, 10); } return; }
+    if (t === 'airport') { this.airport(g, o, x, y, w, h); return; }
     if (t === 'hall') { this.box(g, x + 5, y + 10, w - 10, h - 16, 15, [238, 228, 206], [206, 120, 74]); this.windows(g, x + 5, y + h - 6, w - 10, 15, 'rgba(86,112,126,.8)', 5, 7); this.box(g, x + w / 2 - 6, y + 12, 12, 12, 30, [238, 228, 206], [206, 120, 74]); g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(x + w / 2, y + 1, 3.6, 0, 7); g.fill(); g.strokeStyle = '#5c5048'; g.lineWidth = 0.8; g.beginPath(); g.arc(x + w / 2, y + 1, 3.6, 0, 7); g.moveTo(x + w / 2, y - 1.4); g.lineTo(x + w / 2, y + 1); g.lineTo(x + w / 2 + 1.8, y + 1); g.stroke(); return; }
     if (t === 'coal') { g.fillStyle = '#4a4542'; g.beginPath(); g.ellipse(x + 20, y + h - 14, 15, 9, 0, 0, 7); g.fill(); g.fillStyle = '#6b6460'; g.beginPath(); g.ellipse(x + 17, y + h - 17, 8, 4, 0, 0, 7); g.fill(); this.stack(g, x + 20, y + 24, 46, 5); this.stack(g, x + 36, y + 24, 46, 5); this.box(g, x + 8, y + 22, w - 16, 32, 22, [196, 150, 118], [168, 160, 150]); this.windows(g, x + 8, y + 54, w - 16, 22, 'rgba(84,104,112,.75)', 6, 8); this.units(g, x + 10, y + 2, w - 20, 28, v, 4); g.strokeStyle = '#e8892f'; g.lineWidth = 2; g.strokeRect(x + w - 24, y + h - 20, 14, 10); g.fillStyle = '#e9e4d6'; g.fillRect(x + w - 23, y + h - 19, 12, 8); return; }
     if (t === 'hydro') { g.fillStyle = '#e2ddd0'; g.fillRect(x, y + h * 0.55, w, 10); g.fillStyle = '#b8b2a4'; g.fillRect(x, y + h * 0.55 + 10, w, 5); g.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 5; i++) g.fillRect(x + 5 + i * 10.5, y + h * 0.55 + 12, 5, 11); this.box(g, x + 9, y + 13, w - 18, 18, 14, [214, 208, 192], [120, 146, 152]); this.windows(g, x + 9, y + 31, w - 18, 14, 'rgba(84,112,124,.8)', 6, 7); return; }
@@ -734,15 +847,17 @@ const cv = $('#map'), cx = cv.getContext('2d'); let city, art, cam = { x: 40, y:
 let tab = null, speed = 1, acc = 0, tool = null, ghost = null, startPt = null, view = 'none', mode = 'menu', cars = [], puffs = [], trains = [], ships = [], time = 0, sel = null, floats = [];
 const TOOLS = {
   Roads: [['street', 'Street'], ['avenue', 'Avenue'], ['highway', 'New highway'], ['upgrade', 'Upgrade highway']],
-  Power: [['coal'], ['hydro'], ['mine']],
-  Trade: [['depot'], ['port'], ['mill']],
-  Services: [['pump'], ['park'], ['school'], ['hosp']],
-  Zones: [['home', 'Homes'], ['shop', 'Shops'], ['work', 'Industry'], ['keep', 'Keep natural'], ['wipe', 'Erase zone']],
-  Land: [['trees', 'Plant trees'], ['level', 'Level hills'], ['dig', 'Dig water'], ['fill', 'Fill water'], ['clear', 'Demolish']],
-  City: [['policy', 'Policies'], ['report', 'Report']],
+  Power: [['coal'], ['hydro'], ['mine'], ['solar']],
+  Transit: [['tram', 'Tram line'], ['metro'], ['mono', 'Monorail'], ['airport']],
+  Trade: [['depot'], ['port'], ['airport'], ['mill']],
+  Civic: [['pump'], ['park'], ['school'], ['hosp']],
+  Land: [['home', 'Zone homes'], ['shop', 'Zone shops'], ['work', 'Zone industry'], ['keep', 'Keep natural'], ['wipe', 'Erase zone'], ['trees', 'Plant trees'], ['level', 'Level hills'], ['dig', 'Dig water'], ['fill', 'Fill water'], ['clear', 'Demolish']],
+  Looks: [['heat', 'Heat traces'], ['bw', 'Black and white'], ['irid', 'Iridescent'], ['neon', 'Neon traces']],
+  City: [['policy', 'Policies'], ['festival', 'Hold a festival'], ['report', 'Report']],
 };
-const TIPS = { street: 'Tap the start, then the end.', avenue: 'A wide road that carries more traffic. Tap the start, then the end.', highway: 'Tap the start, then the end. A highway that reaches the map edge ships more goods.', home: 'Drag to paint where homes should go.', shop: 'Drag to paint where shops should go.', work: 'Drag to paint where industry should go.', keep: 'Drag to keep land free of building.', wipe: 'Drag to erase zones.', trees: 'Drag to plant. Trees soak up smoke. $12 a tile.', level: 'Drag over a hill to flatten it. $90 a tile.', dig: 'Drag to dig a canal or harbor. $140 a tile.', fill: 'Drag to turn water into land. $160 a tile.', clear: 'Tap something to demolish.' };
-const BRUSH = ['home', 'shop', 'work', 'keep', 'wipe', 'trees', 'level', 'dig', 'fill'], LINE = ['street', 'avenue', 'highway'];
+const LOOK = { heat: 2, bw: 3, irid: 4, neon: 5 }, TRANSIT = { tram: [2, 1900, 60], mono: [5, 1965, 420] }, ZONES = ['home', 'shop', 'work', 'keep', 'wipe'];
+const TIPS = { tram: 'Tap a start and an end on your streets. Trams clear traffic along the line.', mono: 'Tap a start and an end on your streets. The monorail runs above the traffic.', street: 'Tap the start, then the end.', avenue: 'A wide road that carries more traffic. Tap the start, then the end.', highway: 'Tap the start, then the end. A highway that reaches the map edge ships more goods.', home: 'Drag to paint where homes should go.', shop: 'Drag to paint where shops should go.', work: 'Drag to paint where industry should go.', keep: 'Drag to keep land free of building.', wipe: 'Drag to erase zones.', trees: 'Drag to plant. Trees soak up smoke. $12 a tile.', level: 'Drag over a hill to flatten it. $90 a tile.', dig: 'Drag to dig a canal or harbor. $140 a tile.', fill: 'Drag to turn water into land. $160 a tile.', clear: 'Tap something to demolish.' };
+const BRUSH = ['home', 'shop', 'work', 'keep', 'wipe', 'trees', 'level', 'dig', 'fill'], LINE = ['street', 'avenue', 'highway', 'tram', 'mono'];
 const store = { get() { try { return localStorage.getItem(SAVE); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(SAVE, v); } catch (e) {} }, del() { try { localStorage.removeItem(SAVE); } catch (e) {} } };
 
 function size() { const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1); vw = r.width; vh = r.height; cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); limit(); }
@@ -753,18 +868,19 @@ const toTile = (px, py) => [(px - vw / 2) / cam.z / T + cam.x, (py - vh / 2) / c
 let pickLand = 'river', pickStart = 'highway', pickLen = 'classic', previewSeed = 0;
 function menu() {
   view = 'none'; $('#view').value = 'none'; tab = null; tabs();
-  mode = 'menu'; document.body.dataset.mode = 'menu'; tool = ghost = null; if (!previewSeed) previewSeed = 1 + Math.floor(Math.random() * 99999);
+  mode = 'menu'; document.body.dataset.mode = 'menu'; document.body.dataset.era = 0; tool = ghost = null; if (!previewSeed) previewSeed = 1 + Math.floor(Math.random() * 99999);
   $('#nm').value = $('#nm').value || NAMES[previewSeed % NAMES.length]; $('#cont').hidden = !store.get(); show('#menu'); regen();
 }
-function regen() { city = new City({ seed: previewSeed, land: pickLand, start: pickStart }); art = new Painter(city); cars = []; trains = []; ships = []; puffs = []; cam = { x: N / 2, y: N / 2, z: 0.1 }; size(); chips(); }
-function chips() { document.querySelectorAll('[data-land]').forEach(b => b.setAttribute('aria-pressed', b.dataset.land === pickLand)); document.querySelectorAll('[data-start]').forEach(b => b.setAttribute('aria-pressed', b.dataset.start === pickStart)); document.querySelectorAll('[data-len]').forEach(b => b.setAttribute('aria-pressed', b.dataset.len === pickLen)); $('#lent').textContent = pickLen === 'marathon' ? 'No deadline. Milestones keep rising until you retire or go broke.' : 'Earn a city charter before ' + END_YEAR + '.'; }
+const trail = mk(N * 10), tctx = trail.getContext('2d'); let fest = null, planes = [], rides = [], eraNow = -1, tick2 = 0;
+function regen() { fest = null; planes = []; rides = []; tctx.clearRect(0, 0, trail.width, trail.height); city = new City({ seed: previewSeed, land: pickLand, start: pickStart }); art = new Painter(city); cars = []; trains = []; ships = []; puffs = []; cam = { x: N / 2, y: N / 2, z: 0.1 }; size(); chips(); }
+function chips() { document.querySelectorAll('[data-land]').forEach(b => b.setAttribute('aria-pressed', b.dataset.land === pickLand)); document.querySelectorAll('[data-start]').forEach(b => b.setAttribute('aria-pressed', b.dataset.start === pickStart)); document.querySelectorAll('[data-len]').forEach(b => b.setAttribute('aria-pressed', b.dataset.len === pickLen)); $('#lent').textContent = pickLen === 'marathon' ? 'No deadline. Milestones keep rising until you retire or go broke.' : 'Grow from ' + START_YEAR + ' into a city of tomorrow before ' + END_YEAR + '.'; }
 document.querySelectorAll('[data-land]').forEach(b => b.onclick = () => { pickLand = b.dataset.land; regen(); });
 document.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { pickStart = b.dataset.start; regen(); });
 document.querySelectorAll('[data-len]').forEach(b => b.onclick = () => { pickLen = b.dataset.len; chips(); });
 $('#reroll').onclick = () => { previewSeed = 1 + Math.floor(Math.random() * 99999); regen(); };
 $('#go').onclick = () => { city.marathon = pickLen === 'marathon'; city.name = $('#nm').value.trim() || 'Alder Ferry'; mode = 'site'; document.body.dataset.mode = 'site'; show(null); hud(); size(); cam.z = Math.max(0.5, vw / (N * T * 0.62)); limit(); tip('Tap land beside the highway to choose where ' + city.name + ' begins.'); };
 $('#cont').onclick = () => { try { city = City.load(store.get()); } catch (e) { store.del(); $('#cont').hidden = true; return; } art = new Painter(city); begin(); };
-function begin() { mode = 'play'; document.body.dataset.mode = 'play'; show(null); size(); cam = { x: city.cx, y: city.cy, z: 1.15 }; limit(); cars = []; trains = []; ships = []; puffs = []; setSpeed(1); tip(null); tabs(); hud(); }
+function begin() { mode = 'play'; document.body.dataset.mode = 'play'; show(null); size(); cam = { x: city.cx, y: city.cy, z: 1.15 }; limit(); cars = []; trains = []; ships = []; puffs = []; planes = []; rides = []; fest = null; eraNow = -1; tctx.clearRect(0, 0, trail.width, trail.height); setSpeed(1); tip(null); tabs(); hud(); }
 function show(id) { document.querySelectorAll('.sheet').forEach(s => s.hidden = '#' + s.id !== id); }
 
 // ---------- toolbar ----------
@@ -773,12 +889,14 @@ function tabs() {
   const r = $('#tools'); r.innerHTML = ''; r.hidden = !tab; if (!tab) return;
   for (const [k, label] of TOOLS[tab]) {
     const e = document.createElement('button'), P = PLANS[k]; let sub = '', off = false;
-    if (P) { off = city.stage < P.stage; sub = off ? 'At ' + STAGES[P.stage] : money(P.cost); } else if (k === 'upgrade') { sub = city.tier < 4 ? (city.tier === 3 && city.stage < 3 ? 'At City' : money(city.upgradeCost())) : 'Top grade'; off = city.tier === 4 || (city.tier === 3 && city.stage < 3); }
-    else if (LINE.includes(k)) sub = '$' + { street: 16, avenue: 55, highway: HW_COST[city.tier] }[k] + ' a tile'; else if (city.brushCost(k)) sub = '$' + city.brushCost(k) + ' a tile'; else if (tab === 'Zones') sub = 'Free';
-    e.innerHTML = '<span></span><small></small>'; e.firstChild.textContent = label || P.name; e.lastChild.textContent = sub; e.disabled = off; e.setAttribute('aria-pressed', tool === k); e.dataset.tool = k; e.onclick = () => setTool(tool === k ? null : k); r.append(e);
+    if (P) { const q = city.stage < P.stage, y = P.year && city.year() < P.year; off = q || y; sub = q ? 'At ' + STAGES[P.stage] : y ? 'From ' + P.year : money(P.cost); } else if (LOOK[k]) { off = city.stage < LOOK[k]; sub = off ? 'At ' + STAGES[LOOK[k]] : city.looks.includes(k) ? 'On' : 'Off'; } else if (TRANSIT[k]) { const [q, y, c] = TRANSIT[k]; off = city.stage < q || city.year() < y; sub = city.stage < q ? 'At ' + STAGES[q] : city.year() < y ? 'From ' + y : '$' + c + ' a tile'; } else if (k === 'festival') { sub = city.month - city.partyAt < 12 ? 'Next year' : money(city.festCost()); off = city.month - city.partyAt < 12; } else if (k === 'upgrade') { sub = city.tier < 4 ? (city.tier === 3 && city.stage < 3 ? 'At City' : money(city.upgradeCost())) : 'Top grade'; off = city.tier === 4 || (city.tier === 3 && city.stage < 3); }
+    else if (LINE.includes(k)) sub = '$' + { street: 16, avenue: 55, highway: HW_COST[city.tier] }[k] + ' a tile'; else if (city.brushCost(k)) sub = '$' + city.brushCost(k) + ' a tile'; else if (ZONES.includes(k)) sub = 'Free';
+    e.innerHTML = '<span></span><small></small>'; e.firstChild.textContent = label || P.name; e.lastChild.textContent = sub; e.disabled = off; e.setAttribute('aria-pressed', tool === k || city.looks.includes(k)); e.dataset.tool = k; e.onclick = () => setTool(tool === k ? null : k); r.append(e);
   }
 }
 function setTool(k) {
+  if (LOOK[k]) { city.looks = city.looks.includes(k) ? city.looks.filter(q => q !== k) : [...city.looks, k]; tctx.clearRect(0, 0, trail.width, trail.height); tabs(); return; }
+  if (k === 'festival') { if (city.festival()) hud(); else toast('Not enough money.'); tabs(); return; }
   tool = k; ghost = startPt = sel = null; card(null); document.querySelectorAll('#tools button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === k)); tip(null); if (!k) return;
   if (k === 'policy' || k === 'report') { tool = null; document.querySelectorAll('#tools button').forEach(b => b.setAttribute('aria-pressed', false)); k === 'policy' ? policy() : report(); return; }
   if (k === 'upgrade') { const c = city.upgradeCost(), nx = HW_NAMES[city.tier + 1]; card(nx, 'Ships ' + HW_EXPORT[city.tier + 1] + ' tons a month, up from ' + HW_EXPORT[city.tier] + ', and carries more traffic.' + (city.tier === 3 ? ' No lots front a freeway.' : ''), 'Upgrade, ' + money(c), c <= city.money, () => { if (city.upgradeHighway()) { art.flush(); toast('Highway upgraded.'); } setTool(null); tabs(); }); return; }
@@ -799,6 +917,7 @@ function tap(px, py) {
   if (BRUSH.includes(tool)) { paint(x, y); return; }
   if (LINE.includes(tool)) {
     if (!startPt || ghost) { startPt = [x, y]; ghost = null; card(null); tip('Now tap where it ends.'); return; }
+    if (TRANSIT[tool]) { const r = city.planTransit(tool, startPt, [x, y]); if (!r.ok) { toast(r.why); startPt = null; tip(TIPS[tool]); return; } const ok = r.cost <= city.money; ghost = { line: r.path, ok }; tip(null); card(tool === 'tram' ? 'Tram line' : 'Monorail line', r.path.length + ' tiles long. It ' + (tool === 'tram' ? 'shares the street and lets it carry 60 percent more people.' : 'runs overhead and more than doubles what the street can carry.'), (ok ? 'Build, ' : 'Needs ') + money(r.cost), ok, () => { city.buildTransit(r); ghost = startPt = null; card(null); tip(TIPS[tool]); hud(); }); return; }
     const r = city.planLine(tool, startPt, [x, y]); if (!r.ok) { toast(r.why); startPt = null; tip(TIPS[tool]); return; }
     ghost = { line: r.path, ok: r.cost <= city.money }; tip(null); card({ street: 'Street', avenue: 'Avenue', highway: 'Highway' }[tool], (r.lost ? r.lost + (r.lost > 1 ? ' buildings' : ' building') + ' will be bought out. ' : '') + (r.link ? 'Connects to the town.' : 'Does not reach the town yet.'), (r.cost <= city.money ? 'Build, ' : 'Needs ') + money(r.cost), r.cost <= city.money, () => { city.buildLine(r); ghost = startPt = null; card(null); tip(TIPS[tool]); hud(); }); return;
   }
@@ -810,7 +929,7 @@ function tap(px, py) {
 function paint(x, y) { const n = city.brush(tool, x, y); if (n && (tool === 'dig' || tool === 'fill' || tool === 'level')) art.terrain = true; if (n && !'home shop work keep wipe'.includes(tool)) hud(); if (!n && city.brushCost(tool) > city.money) toast('Not enough money.'); }
 function inspect(x, y) {
   const k = I(x, y), id = city.bld[k]; sel = null; card(null);
-  if (id) { const b = city.B.get(id), P = PLANS[b.t]; sel = b; let t = ''; if (b.t === 'R') t = num(b.pop) + ' of ' + SPEC.R[b.l].cap + ' residents.'; else if (b.t === 'mill') t = 'Ships ' + (b.out || 0) + ' tons of lumber. More forest nearby means more lumber.'; else if (P) t = P.tip.split('. ')[0].replace(/\.$/, '') + '. Costs ' + money(P.up) + ' a month.'; else t = city.jobsOf(b) + ' jobs.'; if ('RC'.includes(b.t)) t += ' Land value ' + Math.round(city.val[k] * 100) + ' of 100' + (b.l < (city.lap ? 6 : 5) ? ', needs ' + Math.round(VAL_NEED[b.l + 1] * 100) + ' to grow taller.' : '.'); card(nameOf(b), t); return; }
+  if (id) { const b = city.B.get(id), P = PLANS[b.t]; sel = b; let t = ''; if (b.t === 'R') t = num(b.pop) + ' of ' + SPEC.R[b.l].cap + ' residents.'; else if (b.t === 'mill') t = 'Ships ' + (b.out || 0) + ' tons of lumber. More forest nearby means more lumber.'; else if (P) t = P.tip.split('. ')[0].replace(/\.$/, '') + '. Costs ' + money(P.up) + ' a month.'; else t = city.jobsOf(b) + ' jobs.'; if ('RC'.includes(b.t)) t += ' Land value ' + Math.round(city.val[k] * 100) + ' of 100' + (b.l < (city.lap ? 6 : 5) ? ', needs ' + Math.round(city.valNeed(b.l + 1) * 100) + ' to grow taller.' : '.'); card(nameOf(b), t); return; }
   if (city.road[k]) { const f = city.flow[k] / city.cap(k); card(city.road[k] === HIGHWAY ? HW_NAMES[city.tier] : city.road[k] === AVENUE ? 'Avenue' : 'Street', 'Carrying ' + Math.round(f * 100) + ' percent of what it can handle.'); }
 }
 let ptr = new Map(), moved = false, pinch = 0, painting = false, last = '';
@@ -837,8 +956,9 @@ function hud() {
   $('#cash').textContent = money(city.money); $('#cash').className = city.money < 0 ? 'bad' : ''; $('#net').textContent = (s.net >= 0 ? '+' : '') + money(s.net) + ' a month'; $('#net').className = s.net < 0 ? 'bad' : ''; $('#pop').textContent = num(city.pop); $('#hap').textContent = Math.round(city.happy) + '% happy';
   const m = (id, v, t, bad) => { $(id + ' i').style.width = clamp(v * 100, 0, 100) + '%'; $(id).className = 'meter' + (bad ? ' low' : ''); $(id + ' small').textContent = t; };
   m('#mpow', s.mw ? s.need / s.mw : s.need ? 1 : 0, s.need || s.mw ? Math.round(s.need) + ' of ' + s.mw + ' MW' : 'Not needed yet', s.need > s.mw); m('#mwat', s.water ? city.pop / s.water : city.pop > 450 ? 1 : 0, s.water ? num(city.pop) + ' of ' + num(s.water) : city.pop > 450 ? 'None' : 'Not needed yet', s.wat < 1); m('#mexp', s.made / Math.max(1, s.cap), num(s.made) + ' of ' + num(s.cap) + ' tons', s.wait > s.cap * 0.05);
-  $('#adv').textContent = city.advice(); const g = $('#goals'); g.innerHTML = ''; const h = document.createElement('p'); h.textContent = city.won ? 'Charter earned. Build on as long as you like.' : city.stage < 4 ? 'To become a ' + STAGES[city.stage + 1] : city.marathon ? 'Next marathon milestone' : 'To earn the city charter'; g.append(h);
-  if (!city.won) for (const q of city.goals()) { const e = document.createElement('div'); e.className = 'goal' + (q.ok ? ' ok' : ''); e.innerHTML = '<span></span><span></span><i></i>'; e.children[0].textContent = q.t; e.children[1].textContent = num(q.v) + (q.f || '') + ' of ' + num(q.n) + (q.f || ''); e.children[2].style.width = clamp(q.v / q.n * 100, 0, 100) + '%'; g.append(e); }
+  if (eraNow !== city.era()) { const first = eraNow < 0; eraNow = city.era(); document.body.dataset.era = eraNow; if (!first) { toast(city.year() + '. The ' + ERA_NAMES[eraNow].toLowerCase() + ' begins.'); tabs(); } }
+  $('#adv').textContent = city.advice(); const g = $('#goals'); g.innerHTML = ''; const h = document.createElement('p'); h.textContent = city.won ? 'The story is complete. Build on as long as you like.' : city.stage < LAST ? 'To become a ' + STAGES[city.stage + 1] : city.marathon ? 'Next marathon milestone' : 'To finish the story'; g.append(h);
+  if (!city.won) for (const q of city.goals()) { const e = document.createElement('div'); e.className = 'goal' + (q.ok ? ' ok' : ''); e.innerHTML = '<span></span><span></span><i></i>'; e.children[0].textContent = q.t; e.children[1].textContent = q.y ? q.v + ' of ' + q.n : num(q.v) + (q.f || '') + ' of ' + num(q.n) + (q.f || ''); e.children[2].style.width = clamp((q.y ? (q.v - 1900) / (q.n - 1900) : q.v / q.n) * 100, 0, 100) + '%'; g.append(e); }
 }
 $('#gt').onclick = () => { const g = $('#goals'); g.hidden = !g.hidden; $('#gt').textContent = g.hidden ? 'Show goals' : 'Hide goals'; };
 function policy() { show('#policy'); $('#tax').value = city.tax; $('#taxv').textContent = city.tax + '%'; for (const b of document.querySelectorAll('[data-pull]')) b.setAttribute('aria-pressed', b.dataset.pull === city.pull); for (const b of document.querySelectorAll('[data-den]')) b.setAttribute('aria-pressed', +b.dataset.den === city.density); $('#pname').value = city.name; }
@@ -848,12 +968,12 @@ $('#pname').oninput = e => { city.name = e.target.value.trim() || city.name; hud
 document.querySelectorAll('.close').forEach(b => b.onclick = () => { show(null); });
 function graph(el) { const g = el.getContext('2d'), w = el.width, h = el.height, H = city.hist; g.clearRect(0, 0, w, h); if (H.length < 2) return; const mx = Math.max(...H.map(p => p[0]), 10); g.beginPath(); H.forEach((p, i) => g.lineTo(i / (H.length - 1) * w, h - 6 - p[0] / mx * (h - 14))); g.strokeStyle = '#d9691e'; g.lineWidth = 4; g.stroke(); g.lineTo(w, h); g.lineTo(0, h); g.fillStyle = 'rgba(217,105,30,.14)'; g.fill(); }
 function rows(el, L) { el.innerHTML = ''; for (const [a, b] of L) { const d = document.createElement('div'); d.innerHTML = '<span></span><span></span>'; d.children[0].textContent = a; d.children[1].textContent = b; el.append(d); } }
-function report() { const s = city.st; show('#report'); $('#retire').hidden = !city.marathon; graph($('#rg')); rows($('#rr'), [['Taxes', money(s.taxIn)], ['Exports', money(s.tradeIn)], ['Coal bought', money(-s.fuel)], ['Roads', money(-s.roads)], ['Services and city staff', money(-s.up)], ['Each month', money(s.net)], ['Jobs', num(city.jobs) + ' for ' + num(s.work) + ' workers'], ['Factory goods', num(s.goods) + ' tons'], ['Farm goods', num(s.food) + ' tons'], ['Lumber', num(s.lumber) + ' tons'], ['Coal to spare', num(s.coalOut) + ' tons'], ['Shipped', num(s.ship) + ' of ' + num(s.made) + ' tons']]); $('#rl').textContent = city.log.slice(-4).reverse().map(l => (START_YEAR + Math.floor(l.m / 12)) + ': ' + l.t).join(' '); }
+function report() { const s = city.st; show('#report'); $('#retire').hidden = !city.marathon; graph($('#rg')); rows($('#rr'), [['Taxes', money(s.taxIn)], ['Exports', money(s.tradeIn)], ['Visitors', money(s.visit)], ['Coal bought', money(-s.fuel)], ['Roads', money(-s.roads)], ['Services and city staff', money(-s.up)], ['Each month', money(s.net)], ['Jobs', num(city.jobs) + ' for ' + num(s.work) + ' workers'], ['Factory goods', num(s.goods) + ' tons'], ['Farm goods', num(s.food) + ' tons'], ['Lumber', num(s.lumber) + ' tons'], ['Coal to spare', num(s.coalOut) + ' tons'], ['Shipped', num(s.ship) + ' of ' + num(s.made) + ' tons']]); $('#rl').textContent = city.log.slice(-4).reverse().map(l => (START_YEAR + Math.floor(l.m / 12)) + ': ' + l.t).join(' '); }
 $('#retire').onclick = () => { city.over = 'retire'; ending(); };
 $('#tomenu').onclick = () => { save(); previewSeed = 0; $('#nm').value = ''; menu(); };
 function ending() {
-  const o = city.over, good = o === 'win' || o === 'retire', t = { retire: ['You retire from ' + city.name, 'After ' + (city.year() - START_YEAR) + ' years the town throws you a parade.'], win: [city.name + ' earns its charter', 'In ' + (city.year() - START_YEAR) + ' years a stop on the road became a great city.'], broke: ['The bank closes ' + city.name, 'Twelve months in debt was too many. The books are sealed.'], empty: [city.name + ' stands empty', 'The last family has moved on.'], time: ['The charter goes elsewhere', 'By ' + END_YEAR + ' ' + city.name + ' was still a ' + STAGES[city.stage].toLowerCase() + '. The state gave the charter to another place.'] }[o];
-  $('#et').textContent = t[0]; $('#eb').textContent = t[1]; graph($('#eg')); const yrs = city.year() - START_YEAR; rows($('#er'), [['Founded', String(START_YEAR)], ['Ended', String(city.year())], ['Residents', num(city.pop)], ['Goods shipped', num(city.exportTotal) + ' tons'], ['Treasury', money(city.money)], ['Milestones', String(city.lap)], ['Rank', o === 'retire' ? (city.lap > 5 ? 'Living legend' : city.lap > 2 ? 'Master builder' : city.lap ? 'City planner' : 'Honored mayor') : o === 'win' ? (yrs < 36 ? 'Master builder' : yrs < 48 ? 'City planner' : 'Steady mayor') : 'Unfinished business']]); if (!city.marathon) $('#er').children[5].remove(); $('#keep').hidden = !good; show('#end'); if (good) { city.over = null; store.set(city.save()); city.over = o; } else store.del(); mode = 'end'; document.body.dataset.mode = 'end';
+  const o = city.over, good = o === 'win' || o === 'retire', t = { retire: ['You retire from ' + city.name, 'After ' + (city.year() - START_YEAR) + ' years the town throws you a parade.'], win: [city.name + ' is the city of tomorrow', 'In ' + (city.year() - START_YEAR) + ' years a stop on the road became a skyline.'], broke: ['The bank closes ' + city.name, 'Twelve months in debt was too many. The books are sealed.'], empty: [city.name + ' stands empty', 'The last family has moved on.'], time: ['The future went elsewhere', 'By ' + END_YEAR + ' ' + city.name + ' was still a ' + STAGES[city.stage].toLowerCase() + '.'] }[o];
+  $('#et').textContent = t[0]; $('#eb').textContent = t[1]; graph($('#eg')); const yrs = city.year() - START_YEAR; rows($('#er'), [['Founded', String(START_YEAR)], ['Ended', String(city.year())], ['Residents', num(city.pop)], ['Goods shipped', num(city.exportTotal) + ' tons'], ['Treasury', money(city.money)], ['Milestones', String(city.lap)], ['Rank', o === 'retire' ? (city.lap > 5 ? 'Living legend' : city.lap > 2 ? 'Master builder' : city.lap ? 'City planner' : 'Honored mayor') : o === 'win' ? (yrs < 122 ? 'Master builder' : yrs < 145 ? 'City planner' : 'Steady mayor') : 'Unfinished business']]); if (!city.marathon) $('#er').children[5].remove(); $('#keep').hidden = !good; show('#end'); if (good) { city.over = null; store.set(city.save()); city.over = o; } else store.del(); mode = 'end'; document.body.dataset.mode = 'end';
 }
 $('#keep').onclick = () => { city.over = null; mode = 'play'; document.body.dataset.mode = 'play'; show(null); save(); }; $('#again').onclick = () => { store.del(); previewSeed = 0; $('#nm').value = ''; menu(); };
 function save() { if (city && city.founded && (!city.over || city.won)) { const o = city.over; if (city.won) city.over = null; store.set(city.save()); city.over = o; } }
@@ -862,45 +982,93 @@ addEventListener('visibilitychange', () => { if (document.hidden && mode === 'pl
 // ---------- traffic, trains, ships, smoke ----------
 function fleet() {
   const want = Math.min(130, 2 + city.pop / 28); if (cars.length < want && city.B.size) for (let i = 0; i < 2; i++) {
-    const all = fleet.list = fleet.m === city.month && fleet.list ? fleet.list : [...city.B.values()]; fleet.m = city.month; const b = all[Math.floor(Math.random() * all.length)]; if (!city.B.has(b.id)) continue; const heavy = 'IF'.includes(b.t) || b.t === 'mine' || b.t === 'mill', tr = heavy ? city.toOut : Math.random() < 0.2 ? city.toOut : city.toHall; let k = city.door(b); if (k < 0 || tr.d[k] > 1e8) continue; const p = [k]; while (tr.p[k] >= 0 && p.length < 90) { k = tr.p[k]; p.push(k); } if (p.length < 4) continue; if (Math.random() < 0.5) p.reverse(); cars.push({ p, i: 0, heavy, c: heavy ? ['#d8d2c4', '#c96f35', '#6f8a8c'][b.v % 3] : ['#c8502f', '#3f6f86', '#f0ede4', '#4d4a47', '#d9a43c', '#7f9a6a'][Math.floor(Math.random() * 6)] });
+    const all = fleet.list = fleet.m === city.month && fleet.list ? fleet.list : [...city.B.values()]; fleet.m = city.month; const b = all[Math.floor(Math.random() * all.length)]; if (!city.B.has(b.id)) continue; const heavy = 'IF'.includes(b.t) || b.t === 'mine' || b.t === 'mill', tr = heavy ? city.toOut : Math.random() < 0.2 ? city.toOut : city.toHall; let k = city.door(b); if (k < 0 || tr.d[k] > 1e8) continue; const p = [k]; while (tr.p[k] >= 0 && p.length < 90) { k = tr.p[k]; if (fest && fest.set.has(k)) break; p.push(k); } if (p.length < 4) continue; if (Math.random() < 0.5) p.reverse(); cars.push({ p, i: 0, heavy, c: heavy ? ['#d8d2c4', '#c96f35', '#6f8a8c'][b.v % 3] : CARS[city.era()][Math.floor(Math.random() * 6)] });
   }
   const dep = [], prt = []; for (const b of city.B.values()) { if (b.t === 'depot' && b.track && b.track.length > 3) dep.push(b); if (b.t === 'port' && b.lane) prt.push(b); }
   for (const b of dep) if (!trains.some(t => t.id === b.id)) trains.push({ id: b.id, d: -8 - Math.random() * 20, dir: -1 }); for (const b of prt) for (let q = 0; q < 2; q++) if (!ships.some(t => t.id === b.id && t.q === q)) ships.push({ id: b.id, q, d: b.lane.length * q * 0.6, dir: q ? 1 : -1, wait: 0 });
 }
 function along(p, d) { const i = clamp(Math.floor(d), 0, p.length - 2), u = d - i, a = p[i], b = p[i + 1]; return [a[0] + (b[0] - a[0]) * u + 0.5, a[1] + (b[1] - a[1]) * u + 0.5, Math.atan2(b[1] - a[1], b[0] - a[0])]; }
+const CARS = [['#3d3835', '#4d4038', '#5a3a30', '#2f3a40', '#6a5640', '#403c3a'], ['#7f9a86', '#c8a878', '#4d6a78', '#9a4a3a', '#e0d4b8', '#4d4a47'], ['#e0702f', '#3f9aa6', '#e8c04a', '#f0ede4', '#c83f32', '#6f8a4f'], ['#f4f4f2', '#b8bec2', '#4b5055', '#c8402f', '#3a6a9a', '#8a9298'], ['#ffffff', '#e6f6f8', '#ffd9bd', '#d8f0e4', '#eee2f8', '#f6f6f6']];
+const NEON = ['#ff2f92', '#00c2e0', '#8a4dff', '#ff7a1a', '#19c37d', '#ffc400'];
+function mark(x, y, c, heavy) { // cars leave traces on a small layer that fades
+  const h = city.looks.includes('heat'), n = city.looks.includes('neon'); if (!h && !n) return; const q = 10 / T; x *= q; y *= q;
+  if (n) { tctx.globalAlpha = 0.16; tctx.fillStyle = c; tctx.beginPath(); tctx.arc(x, y, 3.2, 0, 7); tctx.fill(); tctx.globalAlpha = 0.9; tctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5); tctx.globalAlpha = 1; }
+  if (h) { tctx.globalAlpha = 0.13; tctx.fillStyle = heavy ? '#d62a10' : '#ff7a12'; tctx.beginPath(); tctx.arc(x, y, heavy ? 3.6 : 2.8, 0, 7); tctx.fill(); tctx.globalAlpha = 1; }
+}
+function riders(g, dt, sp) { // trams, monorail cars and airplanes
+  for (const l of city.lines) { const want = Math.max(1, Math.round(l.p.length / 14)); let c = rides.filter(r => r.l === l).length; while (c < want) rides.push({ l, d: c++ * 14 + 1, dir: 1 }); }
+  rides = rides.filter(r => city.lines.includes(r.l));
+  for (const r of rides) { const p = r.l.p, m = r.l.k === 'mono', nx = p[clamp(Math.floor(r.d) + r.dir, 0, p.length - 1)], shut = !m && fest && fest.set.has(I(nx[0], nx[1])); if (!shut) r.d += dt * sp * (m ? 3.6 : 1.9) * r.dir; if (r.d < 1) { r.d = 1; r.dir = 1; } if (r.d > p.length - 1.02) { r.d = p.length - 1.02; r.dir = -1; } const e = city.era();
+    for (let i = 0; i < (m ? 4 : 2); i++) { const d = r.d - i * 0.52 * r.dir; if (d < 0 || d > p.length - 1.01) continue; const [x, y, a] = along(p, d); g.save(); g.translate(x * T, y * T - (m ? 3 : 0)); g.rotate(a); g.fillStyle = 'rgba(40,36,44,.24)'; g.fillRect(-6, m ? 2 : -1, 13.5, m ? 7 : 5); g.fillStyle = m ? '#fbfcfc' : e < 2 ? '#d2622a' : '#f3f4f2'; g.fillRect(-6.8, -2.9, 13.6, 5.8); g.fillStyle = m || e >= 2 ? '#e07a2a' : '#f3e6c8'; g.fillRect(-6.8, -0.7, 13.6, 1.4); g.restore(); if (!i && sp) mark(x * T, y * T, m ? '#00c2e0' : '#ff7a1a', 0); } }
+  for (const b of city.B.values()) if (b.t === 'airport' && !planes.some(p => p.id === b.id)) for (let q = 0; q < 2; q++) planes.push({ id: b.id, q, t: q * -7 });
+  for (const p of planes) { const b = city.B.get(p.id); if (!b) { p.dead = 1; continue; } p.t += dt * sp; if (p.t > 15) { p.t = -Math.random() * 6; p.v = Math.floor(Math.random() * 3); } if (p.t < 0) continue; const land = p.q === 0, u = p.t / 15, L = b.w * T, y0 = (b.y + b.h) * T - 21, far = 36 * T; let X, alt, sc; const e = city.era(), s0 = e < 2 ? 1 : 1.35;
+    if (land) { const w = Math.min(1, u * 1.35), z = 1 - (1 - w) * (1 - w); X = b.x * T - far + (far + L - 40) * z; alt = Math.max(0, (b.x * T + 30 - X) / far) * 150; } else { const z = u * u * u; X = b.x * T + 30 + (far + L) * z; alt = Math.max(0, (X - b.x * T - L * 0.62) / far) * 170; }
+    if (land && u > 0.88) continue; sc = s0 * (1 + alt / 210); g.globalAlpha = 0.2; g.fillStyle = '#30343a'; g.beginPath(); g.ellipse(X + alt * 0.4, y0 + alt * 0.45 + 3, 20 * s0, 5, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(X + alt * 0.4, y0 + alt * 0.45 + 3, 5, 19 * s0, 0, 0, 7); g.fill(); g.globalAlpha = 1; p.draw = [X, y0 - alt * 0.35, sc, e]; art.plane(g, X, y0 - alt * 0.35, sc, 0, e, p.v || 0); }
+  planes = planes.filter(p => !p.dead);
+}
+// ---------- festivals: the street closes, the town comes out ----------
+function startFest(name) {
+  const r = city.paradeRoute(); if (!r) return; const L = r.tiles.length * T, crowd = [], conf = []; for (let i = 0; i < L / 3.2; i++) crowd.push([Math.random() * L, (i % 2 ? 1 : -1) * (7.6 + Math.random() * 3), Math.floor(Math.random() * 6), Math.random() * 6]);
+  fest = { ...r, name, L, t: 0, crowd, conf, set: new Set(r.tiles), boom: [] }; toast(name + '. The street is closed for the parade.');
+}
+const PARTY = ['#e07a2a', '#2fa3ad', '#e9bd3c', '#d4483a', '#8a5bc0', '#5fa552'];
+function festival(g, dt) {
+  const f = fest; if (!f) return; if (speed) f.t += dt; if (f.t > 30) { fest = null; return; } const a = Math.min(1, f.t, 30 - f.t), e = city.era();
+  g.save(); g.globalAlpha = a; if (f.v) { g.translate((f.a + 0.5) * T, f.s * T); g.rotate(Math.PI / 2); } else g.translate(f.s * T, (f.a + 0.5) * T);
+  g.fillStyle = 'rgba(247,232,205,.8)'; g.fillRect(0, -6.5, f.L, 13); for (const X of [1, f.L - 3]) for (let i = -2; i < 2; i++) { g.fillStyle = i % 2 ? '#fff' : '#e07a2a'; g.fillRect(X, i * 3.4, 2.6, 3.4); }
+  for (let i = 0; i < f.L / T; i += 2) for (const s of [-1, 1]) { const X = i * T + 6, Y = s * 12 - 4, c = PARTY[(i + (s > 0 ? 3 : 0)) % 6]; g.fillStyle = 'rgba(40,36,34,.2)'; g.fillRect(X + 1.5, Y + 2, 11, 8); for (let q = 0; q < 4; q++) { g.fillStyle = q % 2 ? '#fffaf0' : c; g.fillRect(X + q * 2.75, Y, 2.75, 8); } }
+  for (const [x, y, c, p] of f.crowd) { const j = Math.sin(f.t * 6 + p) * 0.8; g.fillStyle = PARTY[c]; g.beginPath(); g.arc(x, y + j, 1.35, 0, 7); g.fill(); g.fillStyle = '#e8c3a0'; g.beginPath(); g.arc(x, y + j - 1.3, 0.85, 0, 7); g.fill(); }
+  const head = f.t / 27 * (f.L + 150) - 6, inside = x => x > 5 && x < f.L - 5;
+  if (inside(head)) { g.fillStyle = '#fff8ea'; g.fillRect(head - 1.5, -6, 3, 12); g.fillStyle = '#e07a2a'; g.fillRect(head - 1.5, -6, 1.2, 12); }
+  for (let r = 0; r < 6; r++) for (let i = -2; i <= 2; i++) { const x = head - 8 - r * 4, y = i * 2.3 + Math.sin(f.t * 9 + r) * 0.4; if (!inside(x)) continue; g.fillStyle = r % 2 ? '#c8402f' : '#2f6f8a'; g.beginPath(); g.arc(x, y, 1.15, 0, 7); g.fill(); g.fillStyle = '#ffd76a'; g.fillRect(x + 0.4, y - 0.5, 1, 1); }
+  for (let i = 0; i < 4; i++) { const x = head - 46 - i * 28; if (!inside(x - 9) || !inside(x + 9)) continue; const c = PARTY[(i * 2 + f.a) % 6], b = Math.sin(f.t * 2.4 + i) * 1.4; g.fillStyle = 'rgba(40,36,34,.25)'; g.fillRect(x - 8, -3.4, 18, 9); g.fillStyle = c; g.fillRect(x - 9, -4.6, 18, 9); g.fillStyle = '#fff6e2'; g.fillRect(x - 9, 2.4, 18, 2); for (let q = 0; q < 4; q++) { g.fillStyle = PARTY[(i + q) % 6]; g.beginPath(); g.arc(x - 6 + q * 4, -1.5, 1.6, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(40,36,34,.16)'; g.beginPath(); g.ellipse(x + 9, 9, 8, 5, 0, 0, 7); g.fill(); g.fillStyle = PARTY[(i + 3) % 6]; const by = -9 + b; if (i % 4 === 0) { g.beginPath(); g.ellipse(x, by, 9, 6, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - 8, by); g.lineTo(x - 14, by - 4); g.lineTo(x - 14, by + 4); g.fill(); } else if (i % 4 === 1) { g.beginPath(); for (let q = 0; q < 10; q++) { const R = q % 2 ? 4 : 9, w = q * 0.628 - 1.57; g.lineTo(x + Math.cos(w) * R, by + Math.sin(w) * R); } g.fill(); } else { g.beginPath(); g.arc(x, by, 7.5, 0, 7); g.fill(); } g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.ellipse(x - 3, by - 2.5, 2.4, 1.5, -0.5, 0, 7); g.fill(); }
+  for (let i = 0; i < f.L / T; i += 1.5) { const X = i * T + 14; g.strokeStyle = 'rgba(90,74,60,.6)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(X, -13); g.quadraticCurveTo(X + 2.5, 0, X, 13); g.stroke(); for (let q = -2; q <= 2; q++) { g.fillStyle = PARTY[(q + 2 + Math.floor(i)) % 6]; const y = q * 5, X2 = X + 1.3 - Math.abs(q) * 0.5; g.beginPath(); g.moveTo(X2, y - 1.6); g.lineTo(X2, y + 1.6); g.lineTo(X2 + 3.4, y); g.fill(); } }
+  if (speed && f.conf.length < 150) for (let i = 0; i < 2; i++) f.conf.push([Math.random() * f.L, -24 + Math.random() * 14, Math.floor(Math.random() * 6), 1]); for (let i = f.conf.length - 1; i >= 0; i--) { const c = f.conf[i]; c[1] += dt * 14; c[0] += Math.sin(f.t * 3 + i) * 0.2; c[3] -= dt * 0.42; if (c[3] <= 0) { f.conf.splice(i, 1); continue; } g.globalAlpha = a * Math.min(1, c[3] * 2); g.fillStyle = PARTY[c[2]]; g.fillRect(c[0], c[1], 1.8, 1.1); }
+  g.restore();
+  const mx = (f.v ? f.a : (f.s + f.e) / 2) * T, my = (f.v ? (f.s + f.e) / 2 : f.a) * T; if (speed && f.t > 3 && f.t < 27 && Math.random() < dt * 1.5) f.boom.push({ x: mx + (Math.random() - 0.5) * 240, y: my - 60 + (Math.random() - 0.5) * 200, l: 1, c: Math.floor(Math.random() * 6) });
+  for (let i = f.boom.length - 1; i >= 0; i--) { const b = f.boom[i]; b.l -= dt * 0.75; if (b.l <= 0) { f.boom.splice(i, 1); continue; } const R = (1 - b.l * b.l) * 30; g.lineWidth = 1.7; for (let q = 0; q < 14; q++) { const w = q / 14 * 6.283; g.strokeStyle = PARTY[(b.c + q % 2) % 6]; g.globalAlpha = Math.min(1, b.l * 1.6); g.beginPath(); g.moveTo(b.x + Math.cos(w) * R * 0.62, b.y + Math.sin(w) * R * 0.62); g.lineTo(b.x + Math.cos(w) * R, b.y + Math.sin(w) * R); g.stroke(); } } g.globalAlpha = 1;
+}
+function looks(g, a, b, c, d) { // skins that sit over the map, under the traffic
+  const L = city.looks, X = a * T, Y = b * T, w = (c - a) * T, h = (d - b) * T; if (L.includes('bw')) { g.globalCompositeOperation = 'saturation'; g.fillStyle = '#808080'; g.fillRect(X, Y, w, h); g.globalCompositeOperation = 'source-over'; }
+  if (L.includes('irid')) { const P = 620, x0 = Math.floor((X + Y * 0.6) / P - 1) * P - (time / 14) % P, n = Math.ceil((w + h * 0.6) / P) + 3, k = 1 / 1.36, q = g.createLinearGradient(x0 * k, x0 * 0.6 * k, (x0 + n * P) * k, (x0 + n * P) * 0.6 * k), S = ['#ff5fa8', '#ffb347', '#7fe08a', '#4fc3f7', '#b07cff']; for (let r = 0; r <= n * 5; r++) q.addColorStop(r / (n * 5), S[r % 5]); g.globalCompositeOperation = 'soft-light'; g.globalAlpha = 0.85; g.fillStyle = q; g.fillRect(X, Y, w, h); g.globalAlpha = 0.16; g.globalCompositeOperation = 'source-over'; g.fillRect(X, Y, w, h); g.globalAlpha = 1; }
+  if (L.includes('neon')) { g.fillStyle = 'rgba(250,248,255,.5)'; g.fillRect(X, Y, w, h); for (const o of city.B.values()) { if (o.x > c || o.y > d + 4 || o.x + o.w < a || o.y + o.h < b || !'RC'.includes(o.t) || o.l < 3) continue; g.strokeStyle = NEON[o.v % 6]; g.globalAlpha = 0.75; g.lineWidth = 1.6; g.strokeRect(o.x * T + 4, o.y * T + 4, o.w * T - 8, o.h * T - 8); } g.globalAlpha = 1; }
+  if (L.includes('heat') || L.includes('neon')) { if (speed && ++tick2 % 4 === 0) { tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = 'rgba(0,0,0,.055)'; tctx.fillRect(0, 0, trail.width, trail.height); tctx.globalCompositeOperation = 'source-over'; } g.drawImage(trail, a * 10, b * 10, (c - a) * 10, (d - b) * 10, X, Y, w, h); }
+}
 function movers(g, dt) {
   const sp = speed ? Math.min(2, 0.7 + speed * 0.3) : 0;
   for (let n = cars.length - 1; n >= 0; n--) {
-    const c = cars[n], k = c.p[Math.floor(c.i)], m = c.p[Math.floor(c.i) + 1]; if (m === undefined || !city.road[m] || !city.road[k]) { cars.splice(n, 1); continue; }
+    const c = cars[n], k = c.p[Math.floor(c.i)], m = c.p[Math.floor(c.i) + 1]; if (m === undefined || !city.road[m] || !city.road[k] || (fest && fest.set.has(m))) { cars.splice(n, 1); continue; }
     const jam = city.flow[k] / city.cap(k); c.i += dt * sp * (city.road[k] === HIGHWAY ? 2 + city.tier * 0.8 : 2.3) / (1 + Math.max(0, jam - 0.8) * 2); const u = c.i % 1, x0 = k % N, y0 = (k / N) | 0, dx = m % N - x0, dy = ((m / N) | 0) - y0, off = (city.road[k] === STREET ? 2.6 : city.road[k] === AVENUE ? 5.5 : [0, 2.6, 3.4, 5.4, 8][city.tier]) / T; if (Math.floor(c.i) >= c.p.length - 1) { cars.splice(n, 1); continue; }
-    const X = (x0 + dx * u + 0.5 - dy * off) * T, Y = (y0 + dy * u + 0.5 + dx * off) * T, L = c.heavy ? 8.5 : 5.4, H = 3; g.fillStyle = 'rgba(40,36,34,.25)'; if (dx) g.fillRect(X - L / 2 + 0.8, Y - H / 2 + 1, L, H); else g.fillRect(X - H / 2 + 1, Y - L / 2 + 0.8, H, L); g.fillStyle = c.c; if (dx) g.fillRect(X - L / 2, Y - H / 2, L, H); else g.fillRect(X - H / 2, Y - L / 2, H, L); if (!c.heavy) { g.fillStyle = 'rgba(40,60,70,.55)'; g.fillRect(X - 1.1, Y - 1.1, 2.2, 2.2); }
+    const X = (x0 + dx * u + 0.5 - dy * off) * T, Y = (y0 + dy * u + 0.5 + dx * off) * T, L = c.heavy ? 8.5 : 5.4, H = 3; g.fillStyle = 'rgba(40,36,34,.25)'; if (dx) g.fillRect(X - L / 2 + 0.8, Y - H / 2 + 1, L, H); else g.fillRect(X - H / 2 + 1, Y - L / 2 + 0.8, H, L); g.fillStyle = c.c; if (dx) g.fillRect(X - L / 2, Y - H / 2, L, H); else g.fillRect(X - H / 2, Y - L / 2, H, L); if (sp) mark(X, Y, NEON[c.p[0] % 6], c.heavy); if (!c.heavy) { g.fillStyle = 'rgba(40,60,70,.55)'; g.fillRect(X - 1.1, Y - 1.1, 2.2, 2.2); }
   }
-  for (const t of trains) { const b = city.B.get(t.id); if (!b || !b.track) { t.dead = 1; continue; } const p = b.track; t.d += dt * sp * 3.4 * t.dir; if (t.d < -14) t.dir = 1; if (t.d > p.length + 14) t.dir = -1; for (let i = 0; i < 9; i++) { const d = t.d - i * 0.56 * t.dir; if (d < 0 || d >= p.length - 1) continue; const [x, y, a] = along(p, d); g.save(); g.translate(x * T, y * T); g.rotate(a); g.fillStyle = 'rgba(40,36,34,.25)'; g.fillRect(-6, -1.6, 14, 6.4); g.fillStyle = i ? ['#a5553a', '#7f8c86', '#c4a758'][(i + t.id) % 3] : '#3f3b39'; g.fillRect(-7, -3.4, 14, 6.6); if (!i) { g.fillStyle = '#e8892f'; g.fillRect(-7, -1, 14, 1.8); } g.restore(); if (!i && sp && Math.random() < dt * 5) puffs.push({ x: x * T, y: y * T - 4, l: 1, r: 3, c: 238 }); } }
+  for (const t of trains) { const b = city.B.get(t.id); if (!b || !b.track) { t.dead = 1; continue; } const p = b.track; t.d += dt * sp * 3.4 * t.dir; if (t.d < -14) t.dir = 1; if (t.d > p.length + 14) t.dir = -1; for (let i = 0; i < 9; i++) { const d = t.d - i * 0.56 * t.dir; if (d < 0 || d >= p.length - 1) continue; const [x, y, a] = along(p, d); g.save(); g.translate(x * T, y * T); g.rotate(a); g.fillStyle = 'rgba(40,36,34,.25)'; g.fillRect(-6, -1.6, 14, 6.4); g.fillStyle = i ? (city.era() > 2 ? ['#f3f4f2', '#dfe5e6', '#f3f4f2'] : ['#a5553a', '#7f8c86', '#c4a758'])[(i + t.id) % 3] : city.era() > 2 ? '#e07a2a' : '#3f3b39'; g.fillRect(-7, -3.4, 14, 6.6); if (!i) { g.fillStyle = '#e8892f'; g.fillRect(-7, -1, 14, 1.8); } g.restore(); if (!i && sp && city.era() < 2 && Math.random() < dt * 5) puffs.push({ x: x * T, y: y * T - 4, l: 1, r: 3, c: 238 }); } }
   trains = trains.filter(t => !t.dead);
   for (const t of ships) { const b = city.B.get(t.id); if (!b || !b.lane) { t.dead = 1; continue; } if (t.wait > 0) { t.wait -= dt * sp; } else { t.d += dt * sp * 1.15 * t.dir; if (t.d < 0) { t.d = 0; t.dir = 1; t.wait = 5; } if (t.d > b.lane.length + 3) { t.dir = -1; t.wait = 2 + Math.random() * 5; } } if (t.d >= b.lane.length - 1) continue; const [x, y, a0] = along(b.lane, t.d), a1 = along(b.lane, Math.min(b.lane.length - 1.01, t.d + 1))[2]; let da = Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)); const a = a0 + da * (t.d % 1) + (t.dir < 0 ? Math.PI : 0); g.save(); g.translate(x * T, y * T); g.rotate(a); if (!t.wait || t.wait < 0) { g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(-16, -4); g.lineTo(-34, -9); g.lineTo(-34, 9); g.lineTo(-16, 4); g.fill(); } g.fillStyle = 'rgba(20,40,50,.22)'; g.fillRect(-15, 1, 34, 8); g.fillStyle = '#8f4530'; g.beginPath(); g.moveTo(-18, -6); g.lineTo(11, -6); g.quadraticCurveTo(20, -3, 22, 0); g.quadraticCurveTo(20, 3, 11, 6); g.lineTo(-18, 6); g.closePath(); g.fill(); g.fillStyle = '#d9cdb2'; g.fillRect(-16, -4.2, 28, 8.4); for (let i = 0; i < 4; i++) { g.fillStyle = ['#c9713c', '#6c8a90', '#cbb26a', '#a4553f'][(i + t.id + t.q) % 4]; g.fillRect(-8 + i * 5, -3.4, 4.2, 6.8); } g.fillStyle = '#f6f1e6'; g.fillRect(-15, -3.6, 5, 7.2); g.restore(); }
   ships = ships.filter(t => !t.dead);
-  if (sp) for (const b of city.B.values()) { const c = b.t === 'coal' ? 3.4 : b.t === 'I' && b.l > 1 ? 0.55 * b.l : 0; if (c && Math.random() < dt * c && puffs.length < 220) { const o = b.t === 'coal' ? [Math.random() < 0.5 ? 20 : 36, 24 - 48] : [b.w * T - 8 - (b.w > 2 ? 14 : 0) - 9 + 4, 5 + 12 - 26 - b.l * 5]; puffs.push({ x: b.x * T + o[0], y: b.y * T + o[1], l: 1, r: b.t === 'coal' ? 4.5 : 2.8, c: b.t === 'coal' ? 150 : 205 }); } }
+  if (sp) for (const b of city.B.values()) { const c = b.t === 'coal' ? 3.4 : b.t === 'I' && b.l > 1 && eraOf(b) < 2 ? 0.55 * b.l : 0; if (c && Math.random() < dt * c && puffs.length < 220) { const o = b.t === 'coal' ? [Math.random() < 0.5 ? 20 : 36, 24 - 48] : [b.w * T - 8 - (b.w > 2 ? 14 : 0) - 9 + 4, 5 + 12 - 26 - b.l * 5]; puffs.push({ x: b.x * T + o[0], y: b.y * T + o[1], l: 1, r: b.t === 'coal' ? 4.5 : 2.8, c: b.t === 'coal' ? 150 : 205 }); } }
   for (let i = puffs.length - 1; i >= 0; i--) { const p = puffs[i]; p.l -= dt * 0.34 * (sp || 0); if (p.l <= 0) { puffs.splice(i, 1); continue; } p.x += dt * 9 * sp; p.y -= dt * 7 * sp; g.fillStyle = 'rgba(' + p.c + ',' + p.c + ',' + (p.c - 4) + ',' + (p.l * 0.42) + ')'; g.beginPath(); g.arc(p.x, p.y, p.r + (1 - p.l) * 9, 0, 7); g.fill(); }
 }
 const ZC = ['', 'rgba(94,140,72,.42)', 'rgba(64,118,160,.42)', 'rgba(214,150,40,.46)', 'rgba(40,120,110,.38)'];
 function overlay(g, a, b, c, d) {
-  const zoning = tab === 'Zones' && mode === 'play'; if (view === 'none' && !zoning) return;
+  const zoning = ZONES.includes(tool) && mode === 'play'; if (view === 'transit' && city.founded) { g.fillStyle = 'rgba(253,251,245,.6)'; g.fillRect(a * T, b * T, (c - a) * T, (d - b) * T); const st = [...city.B.values()].filter(q => q.t === 'metro' || q.t === 'depot' || q.t === 'airport').map(q => [(q.x + q.w / 2) * T, (q.y + q.h / 2) * T, q.t]), M = st.filter(q => q[2] === 'metro'); g.lineCap = g.lineJoin = 'round'; const on = [M[0]], off = M.slice(1); while (off.length) { let bst = null; for (const p of on) for (const q of off) { const e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (!bst || e < bst[0]) bst = [e, p, q]; } g.strokeStyle = '#d9691e'; g.lineWidth = 8; g.beginPath(); g.moveTo(bst[1][0], bst[1][1]); g.lineTo(bst[2][0], bst[1][1]); g.lineTo(bst[2][0], bst[2][1]); g.stroke(); on.push(bst[2]); off.splice(off.indexOf(bst[2]), 1); } for (const l of city.lines) { g.strokeStyle = l.k === 'tram' ? '#2f8f98' : '#8a5bc0'; g.lineWidth = 6; g.beginPath(); for (const [x, y] of l.p) g.lineTo((x + 0.5) * T, (y + 0.5) * T); g.stroke(); } for (const q of st) { g.fillStyle = '#fff'; g.strokeStyle = q[2] === 'metro' ? '#d9691e' : '#4a3a2c'; g.lineWidth = 4; g.beginPath(); g.arc(q[0], q[1], q[2] === 'metro' ? 9 : 13, 0, 7); g.fill(); g.stroke(); } return; } if (view === 'none' && !zoning) return;
   for (let y = b; y < d; y++) for (let x = a; x < c; x++) { const k = I(x, y); let f = null; if (zoning) f = ZC[city.zone[k]]; else if (view === 'value' && city.elev[k] >= 0) f = 'hsla(' + Math.round(40 - city.val[k] * 24) + ',85%,' + Math.round(88 - city.val[k] * 50) + '%,.72)'; else if (view === 'smoke' && city.pol[k] > 0.03) f = 'rgba(96,78,66,' + Math.min(0.75, city.pol[k] * 0.8) + ')'; else if (view === 'traffic' && city.road[k]) { const r = city.flow[k] / city.cap(k); f = r > 1 ? 'rgba(196,44,30,.85)' : r > 0.7 ? 'rgba(236,130,32,.85)' : r > 0.35 ? 'rgba(240,196,70,.8)' : 'rgba(108,160,96,.8)'; } if (f) { g.fillStyle = f; g.fillRect(x * T, y * T, T + 0.5, T + 0.5); } }
 }
 function frame(ts) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (ts - time) / 1000 || 0); time = ts; if (!city) return;
   const paused = !['menu', 'site'].includes(mode) && !!document.querySelector('.sheet:not([hidden])');
-  if (mode === 'play' && !paused && speed) { acc += dt * speed / 1.1; let n = 0; while (acc >= 1 && n++ < 3) { acc -= 1; city.tick(); if (city.levelUp) { toast(city.name + ' is now a ' + STAGES[city.levelUp] + '. New tools are open.'); city.levelUp = 0; tabs(); } if (city.lapUp) { toast('Marathon milestone reached. The state sends ' + money(city.lapUp) + '.'); city.lapUp = 0; } if (city.month % 6 === 0) save(); hud(); if (city.over) { ending(); break; } } fleet(); }
+  if (mode === 'play' && !paused && speed) { acc += dt * speed / 1.1; let n = 0; while (acc >= 1 && n++ < 3) { acc -= 1; city.tick(); if (city.levelUp) { toast(city.name + ' is now a ' + STAGES[city.levelUp] + '. New tools and looks are open.'); city.levelUp = 0; tabs(); } if (city.lapUp) { toast('Marathon milestone reached. The state sends ' + money(city.lapUp) + '.'); city.lapUp = 0; } if (city.party) { startFest(city.party); city.party = null; } if (city.month % 6 === 0) save(); if (city.month % 12 === 0 && tab) tabs(); hud(); if (city.over) { ending(); break; } } fleet(); }
   art.flush(); if (!city.dirty.length) art.terrain = false; const g = cx; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#e9e3d3'; g.fillRect(0, 0, cv.width, cv.height); if (mode === 'menu') { cam.z = Math.max(vw, vh) / W; cam.x = cam.y = N / 2; }
   const z = cam.z * dpr; g.setTransform(z, 0, 0, z, cv.width / 2 - cam.x * T * z, cv.height / 2 - cam.y * T * z); g.imageSmoothingEnabled = true;
   const a = clamp(Math.floor(cam.x - vw / 2 / cam.z / T), 0, N - 1), b = clamp(Math.floor(cam.y - vh / 2 / cam.z / T), 0, N - 1), c = clamp(Math.ceil(cam.x + vw / 2 / cam.z / T), a + 1, N), d = clamp(Math.ceil(cam.y + vh / 2 / cam.z / T), b + 1, N);
   g.drawImage(art.ground, a * G, b * G, (c - a) * G, (d - b) * G, a * T, b * T, (c - a) * T, (d - b) * T); g.drawImage(art.top, a * T, b * T, (c - a) * T, (d - b) * T, a * T, b * T, (c - a) * T, (d - b) * T);
-  if (city.founded) movers(g, paused || mode !== 'play' ? 0 : dt); overlay(g, a, b, c, d); marks(g);
+  if (city.founded) { const m = paused || mode !== 'play' ? 0 : dt; looks(g, a, b, c, d); movers(g, m); overlay(g, a, b, c, d); festival(g, m); riders(g, m, speed ? Math.min(2, 0.7 + speed * 0.3) : 0); } marks(g);
 }
 function marks(g) {
   const lw = 2 / cam.z, pulse = 0.5 + Math.sin(time / 260) * 0.2;
   if (mode === 'site') for (let k = 0; k < NN; k++) if (city.road[k]) { g.fillStyle = 'rgba(232,120,36,' + pulse * 0.55 + ')'; g.fillRect((k % N) * T, ((k / N) | 0) * T, T, T); }
+  if (fest && cam.z > 0.3) { const f = fest, s = 12 / Math.max(0.8, cam.z); g.font = s + 'px ' + FONT; const w = g.measureText(f.name).width + s * 1.4, X = (f.v ? f.a + 0.5 : (f.s + f.e + 1) / 2) * T - w / 2, Y = (f.v ? f.s - 1.5 : f.a - 2.2) * T; g.fillStyle = '#d9691e'; g.fillRect(X, Y, w, s * 1.8); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(f.name, X + s * 0.7, Y + s * 0.94); }
   if (city.founded && cam.z > 0.35) { const s = 12 / Math.max(0.8, cam.z), t = city.name; g.font = s + 'px ' + FONT; const w = g.measureText(t).width + s * 1.2, X = (city.cx + 0.5) * T - w / 2, Y = (city.cy - 3.1) * T; g.fillStyle = 'rgba(255,252,244,.93)'; g.strokeStyle = '#d9691e'; g.lineWidth = s * 0.1; g.beginPath(); g.rect(X, Y, w, s * 1.7); g.fill(); g.stroke(); g.fillStyle = '#4a3a2c'; g.textBaseline = 'middle'; g.fillText(t, X + s * 0.6, Y + s * 0.88); }
   const box = (o, ok) => { g.fillStyle = ok ? 'rgba(232,120,36,.38)' : 'rgba(190,40,30,.38)'; g.strokeStyle = ok ? '#d9691e' : '#b52a1c'; g.lineWidth = lw; g.fillRect(o.x * T, o.y * T, o.w * T, o.h * T); g.strokeRect(o.x * T, o.y * T, o.w * T, o.h * T); };
   const line = (p, col) => { g.strokeStyle = col; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); for (const [x, y] of p) g.lineTo((x + 0.5) * T, (y + 0.5) * T); g.stroke(); };
